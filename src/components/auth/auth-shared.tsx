@@ -127,10 +127,12 @@ export function CodeStep({
           onChange={setCode}
           onComplete={onSubmit}
           autoFocus
+          containerClassName="w-full"
         >
-          <InputOTPGroup>
+          {/* Slots share the card width equally. */}
+          <InputOTPGroup className="w-full">
             {Array.from({ length: 6 }, (_, i) => (
-              <InputOTPSlot key={i} index={i} />
+              <InputOTPSlot key={i} index={i} className="h-12 flex-1 text-lg" />
             ))}
           </InputOTPGroup>
         </InputOTP>
