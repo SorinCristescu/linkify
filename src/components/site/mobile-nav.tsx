@@ -49,7 +49,7 @@ function MobileLink({ href, label }: { href: string; label: string }) {
       render={
         <Link
           href={href}
-          className="hover:bg-muted rounded-md px-2 py-2 text-base"
+          className="hover:bg-muted rounded-lg px-3 py-2 text-base"
         />
       }
     >

@@ -40,26 +40,40 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-shell: var(--shell);
+  --color-canvas: var(--canvas);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-tint: var(--primary-tint);
+  --color-success-soft: var(--success-soft);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-primary-text: var(--primary-text);
+  --color-success-text: var(--success-text);
+  --color-destructive-text: var(--destructive-text);
+  /* Corner scale (docs/design v0.2). Names follow shadcn: controls use lg, cards xl. */
+  --radius-sm: 6px; /* checkbox, swatch */
+  --radius-md: 8px; /* thumbnails, small tiles, tooltips */
+  --radius-lg: 12px; /* inputs, rows, nav items, menu items */
+  --radius-xl: 16px; /* cards, panels, menus */
+  --radius-2xl: 24px; /* dialogs, sheets, marketing cards */
+  --radius-3xl: 32px; /* feature bands */
 }
 
-/* Design tokens from docs/design (NeuralMed system) mapped onto shadcn variables.
+/* Design tokens from docs/design (v0.2, rounded) mapped onto shadcn variables.
    Change values here, not in components. Light-only: dark is used for sections, not as a theme. */
 :root {
   --background: #ffffff; /* bg-1 page */
   --foreground: #000000; /* text-primary */
-  --card: #f2f0ee; /* bg-2 surface */
+  --card: #ffffff; /* cards are white on shell/canvas, with a hairline + shadow-xs */
   --card-foreground: #000000;
   --popover: #ffffff;
   --popover-foreground: #000000;
   --primary: #f97316; /* brand-primary: the one accent (orange) */
   --primary-foreground: #000000; /* black on orange: 7.4:1 contrast (white fails AA) */
+  --primary-strong: #ea580c; /* hover / pressed */
+  --primary-soft: #ffedd5; /* chips, icon tiles, focus/selected ring */
+  --primary-tint: #fff7ed; /* selected row / option fill */
+  --primary-text: #c2410c; /* orange text on white (5.2:1) */
   --secondary: #f2f0ee;
   --secondary-foreground: #202020;
   --muted: #f2f0ee;
@@ -67,35 +81,44 @@
   --accent: #f2f0ee; /* hover on white */
   --accent-foreground: #202020;
   --destructive: #dc2626; /* danger: red, distinct from the orange accent */
+  --destructive-text: #b91c1c; /* red text on tinted fills */
+  --destructive-soft: #fee2e2; /* error chip, invalid input ring */
   --success: #0dc0af; /* confirmed / positive only */
-  --border: #202020; /* border ink */
-  --input: #202020;
+  --success-text: #0a6f66; /* teal text, AA on white and on teal tint */
+  --success-soft: #e2f8f5; /* success chip, saved status */
+  --shell: #f4f2ef; /* app background behind sidebar + main panel */
+  --canvas: #faf9f7; /* inner content area, table headers, hover on white */
+  --border: #e7e4e0; /* hairline: cards, panels, dividers */
+  --input: #d2ceca; /* stronger line for inputs and outline buttons */
   --ring: #005fcc; /* focus */
   --chart-1: #f97316;
   --chart-2: #0dc0af;
   --chart-3: #9e9e9e;
   --chart-4: #616060;
   --chart-5: #202020;
-  --radius: 0; /* the system is square */
-  --sidebar: #f2f0ee;
+  --radius: 12px; /* base (lg); the full scale is in @theme above */
+  --sidebar: #f4f2ef; /* = shell */
   --sidebar-foreground: #000000;
   --sidebar-primary: #f97316;
   --sidebar-primary-foreground: #000000;
-  --sidebar-accent: #dedcda;
+  --sidebar-accent: #ffffff; /* active nav item: white chip with shadow-xs */
   --sidebar-accent-foreground: #202020;
-  --sidebar-border: #202020;
+  --sidebar-border: #e7e4e0;
   --sidebar-ring: #005fcc;
 }
 
-/* Flat system: separation comes from borders, never shadows. */
+/* Quiet elevation: hairline first, shadow second. Ink-tinted, never pure black. */
 @theme {
-  --shadow-2xs: none;
-  --shadow-xs: none;
-  --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-lg: none;
-  --shadow-xl: none;
-  --shadow-2xl: none;
+  --shadow-2xs: 0 1px 1px rgb(20 20 20 / 0.04);
+  --shadow-xs: 0 1px 2px rgb(20 20 20 / 0.05); /* cards, buttons */
+  --shadow-sm:
+    0 1px 3px rgb(20 20 20 / 0.12), 0 0 0 1px rgb(20 20 20 / 0.04); /* active segment */
+  --shadow-md:
+    0 10px 28px -8px rgb(20 20 20 / 0.18), 0 0 0 1px rgb(20 20 20 / 0.05); /* menus, popovers, toasts */
+  --shadow-lg:
+    0 30px 60px -24px rgb(20 20 20 / 0.4), 0 0 0 1px rgb(20 20 20 / 0.05); /* dialogs, sheets, device frames */
+  --shadow-xl: var(--shadow-lg);
+  --shadow-2xl: var(--shadow-lg);
 }
 
 @layer base {
