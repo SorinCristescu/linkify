@@ -1,0 +1,117 @@
+{
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "*",
+        "value": "*",
+        "files": [
+          "docs/design/canvas/Analytics.dc.html"
+        ],
+        "createdAt": "2026-12-07T15:18:26.277Z",
+        "reason": "Reference export of the design canvas, kept byte-identical (docs/design/README.md); not shipped code"
+      },
+      {
+        "rule": "*",
+        "value": "*",
+        "files": [
+          "docs/design/canvas/Audience.dc.html"
+        ],
+        "createdAt": "2026-12-07T15:18:26.339Z",
+        "reason": "Reference export of the design canvas, kept byte-identical (docs/design/README.md); not shipped code"
+      },
+      {
+        "rule": "*",
+        "value": "*",
+        "files": [
+          "docs/design/canvas/Editor.dc.html"
+        ],
+        "createdAt": "2026-12-07T15:18:26.390Z",
+        "reason": "Reference export of the design canvas, kept byte-identical (docs/design/README.md); not shipped code"
+      },
+      {
+        "rule": "*",
+        "value": "*",
+        "files": [
+          "docs/design/canvas/Landing.dc.html"
+        ],
+        "createdAt": "2026-12-07T15:18:26.441Z",
+        "reason": "Reference export of the design canvas, kept byte-identical (docs/design/README.md); not shipped code"
+      },
+      {
+        "rule": "*",
+        "value": "*",
+        "files": [
+          "docs/design/canvas/Main.dc.html"
+        ],
+        "createdAt": "2026-12-07T15:18:26.487Z",
+        "reason": "Reference export of the design canvas, kept byte-identical (docs/design/README.md); not shipped code"
+      },
+      {
+        "rule": "*",
+        "value": "*",
+        "files": [
+          "docs/design/canvas/Onboarding.dc.html"
+        ],
+        "createdAt": "2026-12-07T15:18:26.542Z",
+        "reason": "Reference export of the design canvas, kept byte-identical (docs/design/README.md); not shipped code"
+      },
+      {
+        "rule": "*",
+        "value": "*",
+        "files": [
+          "docs/design/canvas/Public.dc.html"
+        ],
+        "createdAt": "2026-12-07T15:18:26.596Z",
+        "reason": "Reference export of the design canvas, kept byte-identical (docs/design/README.md); not shipped code"
+      },
+      {
+        "rule": "*",
+        "value": "*",
+        "files": [
+          "docs/design/canvas/Sidebar.dc.html"
+        ],
+        "createdAt": "2026-12-07T15:18:26.648Z",
+        "reason": "Reference export of the design canvas, kept byte-identical (docs/design/README.md); not shipped code"
+      },
+      {
+        "rule": "*",
+        "value": "*",
+        "files": [
+          "docs/design/canvas/Themes.dc.html"
+        ],
+        "createdAt": "2026-12-07T15:18:26.715Z",
+        "reason": "Reference export of the design canvas, kept byte-identical (docs/design/README.md); not shipped code"
+      },
+      {
+        "rule": "*",
+        "value": "*",
+        "files": [
+          "docs/design/canvas/Topbar.dc.html"
+        ],
+        "createdAt": "2026-12-07T15:18:26.766Z",
+        "reason": "Reference export of the design canvas, kept byte-identical (docs/design/README.md); not shipped code"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-07T15:18:26.832Z",
+        "reason": "Brand typeface fixed by docs/design/README.md (Inter headings)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-07T15:18:26.890Z",
+        "reason": "Brand typeface fixed by docs/design/README.md (Geist Mono body/UI)"
+      }
+    ]
+  }
+}
