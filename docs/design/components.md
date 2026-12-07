@@ -39,7 +39,7 @@ Pill, mono uppercase, `tracking-[0.05em]`, `shadow-xs` on filled/outline.
 
 Icon + label: icon 16px, gap 8, arrow icon trails (`→`), never leads. Disabled = 45% opacity.
 
-### Icon tile 🔨
+### Icon tile ✅ `ui/icon-tile.tsx`
 
 Square holder for an icon. `inline-flex items-center justify-center rounded-lg bg-secondary`.
 
@@ -189,7 +189,7 @@ Line chart, 220px tall: gridlines `#efece9`, baseline `#e7e4e0`, views = orange 
 | hidden       | `border-input` (canvas: dashed on the system board) | `bg-canvas`       | muted title and icon, switch off                                              |
 | folder child | indent 20px                                         | —                 | —                                                                             |
 
-### Phone frame 🔨
+### Phone frame ✅ `ui/phone-frame.tsx`
 
 Every preview uses the same device: 300×612, `rounded-[48px] bg-[#161616] p-2.5`, `shadow-[0_30px_60px_-24px_rgb(20_20_20/.45)]`, notch 84×22 pill at top 18, screen `rounded-[38px] overflow-hidden`. Compact (themes inspector): 216×432, outer 38 / screen 30, padding 8. The screen renders the real public-page renderer.
 
@@ -224,13 +224,13 @@ Transparent on the shell, padding `12px 10px 16px`, sections gap 20:
 
 **Wordmark ✅** `ui/wordmark.tsx` — `linkify.` Inter 700 22px, dot `text-primary-strong`; pass `className` for 18/20px.
 
-| Piece                              | Spec                                                                                                                                                                                                                                                                         |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nav bar ✅ `marketing/nav-bar.tsx` | Floating pill: `rounded-full border bg-background p-2 pl-5 shadow-xs`; links `rounded-full px-3 py-2 text-xs uppercase tracking-[0.05em]`, hover `bg-secondary`; ghost "Log in" + primary "Get started".                                                                     |
-| Hero visual                        | `rounded-3xl bg-shell px-6 py-12` panel with the phone frame and two floating cards (`rounded-xl shadow-md`): a white "New lead" card with an accent icon tile, a dark stats card.                                                                                           |
-| Feature card                       | `rounded-2xl border border-border/70 bg-canvas p-7`, 44px accent icon tile, Inter 600 20px title, 14px/1.6 body. 4-up grid, gap 16.                                                                                                                                          |
-| Dark band                          | `rounded-3xl bg-[#141414] p-16 text-white`; chip `bg-[#262626] text-[#dedcda]`; inner mock `rounded-2xl bg-[#1f1f1f] border-[#2e2e2e]`. Max two dark bands per page (editor band + final CTA).                                                                               |
-| Comparison table                   | Card `rounded-2xl overflow-hidden`; Linkify column `bg-primary-tint` with orange-800 header; ✓ = teal check 18px stroke 2.2, missing = muted minus, "Limited" in 12px muted.                                                                                                 |
-| Pricing card                       | `rounded-2xl border p-8 gap-5.5`; price Inter 600 48px; full-width `lg` button; features list after a divider with 16px teal checks. Pro: `border-2 border-primary`, `shadow-[0_0_0_6px_var(--primary-tint),0_20px_40px_-24px_rgb(234_88_12/.35)]`, "Most popular" Pro chip. |
-| FAQ item                           | `<details>` `rounded-xl border border-border/70 bg-canvas px-6 py-5`; summary Inter 600 18px with a 32px white round +/− button; answer 14px/1.7.                                                                                                                            |
-| Footer                             | Dark CTA band (`rounded-3xl`, h2 56px, `lg` primary button) then a plain row: wordmark + pill links.                                                                                                                                                                         |
+| Piece                               | Spec                                                                                                                                                                                                                                                                         |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nav bar ✅ `marketing/nav-bar.tsx`  | Floating pill: `rounded-full border bg-background p-2 pl-5 shadow-xs`; links `rounded-full px-3 py-2 text-xs uppercase tracking-[0.05em]`, hover `bg-secondary`; ghost "Log in" + primary "Get started".                                                                     |
+| Hero visual ✅ `_sections/hero.tsx` | `rounded-3xl bg-shell px-6 py-12` panel with the phone frame and two floating cards (`rounded-xl shadow-md`): a white "New lead" card with an accent icon tile, a dark stats card.                                                                                           |
+| Feature card                        | `rounded-2xl border border-border/70 bg-canvas p-7`, 44px accent icon tile, Inter 600 20px title, 14px/1.6 body. 4-up grid, gap 16.                                                                                                                                          |
+| Dark band                           | `rounded-3xl bg-[#141414] p-16 text-white`; chip `bg-[#262626] text-[#dedcda]`; inner mock `rounded-2xl bg-[#1f1f1f] border-[#2e2e2e]`. Max two dark bands per page (editor band + final CTA).                                                                               |
+| Comparison table                    | Card `rounded-2xl overflow-hidden`; Linkify column `bg-primary-tint` with orange-800 header; ✓ = teal check 18px stroke 2.2, missing = muted minus, "Limited" in 12px muted.                                                                                                 |
+| Pricing card                        | `rounded-2xl border p-8 gap-5.5`; price Inter 600 48px; full-width `lg` button; features list after a divider with 16px teal checks. Pro: `border-2 border-primary`, `shadow-[0_0_0_6px_var(--primary-tint),0_20px_40px_-24px_rgb(234_88_12/.35)]`, "Most popular" Pro chip. |
+| FAQ item                            | `<details>` `rounded-xl border border-border/70 bg-canvas px-6 py-5`; summary Inter 600 18px with a 32px white round +/− button; answer 14px/1.7.                                                                                                                            |
+| Footer                              | Dark CTA band (`rounded-3xl`, h2 56px, `lg` primary button) then a plain row: wordmark + pill links.                                                                                                                                                                         |
