@@ -7,7 +7,8 @@
   /* ---- Brand (from logo) ---- */
   --brand-primary: #f97316; /* Linkify orange (replaces NeuralMed indigo) */
   --brand-primary-strong: #ea580c; /* pressed / darker step */
-  --brand-primary-soft: #ffedd5; /* tinted surface */
+  --brand-primary-soft: #ffedd5; /* chips, icon tiles, focus/selected ring */
+  --brand-primary-tint: #fff7ed; /* selected row / option fill */
   --brand-secondary: #0dc0af; /* "Med" teal */
   --brand-secondary-strong: #0aa294;
   --brand-secondary-soft: #e2f8f5;
@@ -43,6 +44,9 @@
 
   /* ---- Semantic ---- */
   --accent: var(--brand-primary); /* CTAs, links, active states */
+  --accent-text: #c2410c; /* orange text on white (5.2:1) */
+  --success-text: #0a6f66; /* teal text, AA on white and on --success-soft */
+  --danger-text: #b91c1c; /* red text on --danger-soft */
   --danger: #dc2626; /* errors, destructive — red, distinct from the orange accent */
   --danger-soft: #fee2e2;
   --success: #0dc0af; /* confirmed states share the teal */
@@ -53,10 +57,14 @@
 
   /* ---- Surfaces (aliases) ---- */
   --surface-page: var(--bg-1);
-  --surface-card: var(--bg-2);
+  --surface-shell: #f4f2ef; /* app background behind sidebar + main panel */
+  --surface-canvas: #faf9f7; /* inner content area, table headers, hover on white */
+  --surface-card: #ffffff; /* cards: white + hairline + shadow-xs */
   --surface-dark: var(--ink);
   --surface-dark-deep: var(--ink-deep);
-  --border: #202020;
+  --border: #e7e4e0; /* hairline: cards, panels, dividers */
+  --border-strong: #d2ceca; /* inputs, outline buttons */
+  --border-ink: #202020; /* rare emphasis only */
   --border-muted: #c5c2bd;
   --border-dashed: 1px dashed #c5c2bd; /* @kind other */ /* hairline grid lines */
   --border-on-dark: #3d3b3b;

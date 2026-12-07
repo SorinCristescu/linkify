@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Onboarding — claim your link</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;color:#141414;font-family:'Geist Mono',ui-monospace,monospace;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Inter,sans-serif;letter-spacing:-0.025em;margin:0;font-weight:600;color:#141414}
+a{color:inherit}button,select,input{font-family:inherit}
+.lbl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#616060}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:9999px;border:1px solid #d2ceca;background:#fff;color:#141414;font:500 12px 'Geist Mono',monospace;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-sizing:border-box;white-space:nowrap;box-shadow:0 1px 2px rgba(20,20,20,.05);transition:background 150ms ease-out,border-color 150ms ease-out}
+.btn:hover{background:#faf9f7;border-color:#9e9e9e}.btn:disabled{opacity:.45;cursor:not-allowed}.bp{background:#f97316;border-color:#f97316;color:#000}.bp:hover{background:#ea580c;border-color:#ea580c}
+.bk{background:#141414;border-color:#141414;color:#fff}.bk:hover{background:#3d3b3b;border-color:#3d3b3b}.bg{background:transparent;border-color:transparent;box-shadow:none}.bg:hover{background:#f2f0ee;border-color:transparent}
+.bd{color:#b91c1c;border-color:#f1c4c4}.bd:hover{background:#fef2f2;border-color:#dc2626}.bdd{background:#dc2626;border-color:#dc2626;color:#fff}.bdd:hover{background:#b91c1c;border-color:#b91c1c}
+.lg{height:52px;padding:0 26px;font-size:13px}.sm{height:36px;padding:0 14px;font-size:11px}.ib{width:44px;padding:0}.sm.ib{width:36px}
+.in{height:44px;width:100%;box-sizing:border-box;border:1px solid #d2ceca;border-radius:12px;padding:0 14px;font:13px 'Geist Mono',monospace;background:#fff;color:#141414;transition:border-color 150ms ease-out,box-shadow 150ms ease-out}
+.in:hover{border-color:#9e9e9e}.in:focus{outline:none;border-color:#f97316;box-shadow:0 0 0 3px #ffedd5}
+.card{background:#fff;border:1px solid #e7e4e0;border-radius:16px;box-shadow:0 1px 2px rgba(20,20,20,.04)}
+.seg{display:flex;padding:4px;gap:2px;background:#f2f0ee;border-radius:9999px}.seg button{flex:1;height:34px;border:0;border-radius:9999px;background:transparent;color:#616060;font:500 11px 'Geist Mono',monospace;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background 150ms ease-out}
+.seg .on{background:#fff;color:#141414;box-shadow:0 1px 3px rgba(20,20,20,.12),0 0 0 1px rgba(20,20,20,.04)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:9999px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;background:#f2f0ee;color:#3d3b3b;white-space:nowrap;box-sizing:border-box}
+.c-ac{background:#ffedd5;color:#9a3412}.c-ok{background:#e2f8f5;color:#0a6f66}.c-er{background:#fee2e2;color:#b91c1c}.c-pro{background:#f97316;color:#000}.c-ol{background:#fff;box-shadow:inset 0 0 0 1px #d2ceca}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tile{width:36px;height:36px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:none;background:#f2f0ee;color:#141414}
+.sw{width:36px;height:20px;border-radius:9999px;border:0;padding:0;position:relative;cursor:pointer;flex:none;background:#d2ceca;transition:background 150ms ease-out}.sw.on{background:#f97316}.sw span{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left 150ms ease-out}.sw.on span{left:18px}
+.phone{position:relative;width:300px;height:612px;box-sizing:border-box;padding:10px;border-radius:48px;background:#161616;box-shadow:0 30px 60px -24px rgba(20,20,20,.45);flex:none}.phone:before{content:'';position:absolute;top:18px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:9999px;background:#161616;z-index:2}.screen{height:100%;border-radius:38px;overflow:hidden;position:relative}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #005fcc;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body{background:#fff}.opt{display:flex;gap:14px;align-items:center;padding:16px;border-radius:16px;cursor:pointer;text-align:left;width:100%;box-sizing:border-box;transition:border-color 150ms ease-out,background 150ms ease-out}
+</style>
+</helmet>
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; padding: 8px; box-sizing: border-box; gap: 8px">
+<svg width="0" height="0" style="position: absolute; overflow: hidden" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+<symbol id="i-blocks" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="3" y="13" width="7" height="7" rx="2"/><path d="M14 6h7M14 9.5h4M14 15h7M14 18.5h4"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20.5 14v.01M14 20.5h.01M17 20.5h3.5V17"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6 15h4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h9"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r=".9"/><circle cx="15" cy="6" r=".9"/><circle cx="9" cy="12" r=".9"/><circle cx="15" cy="12" r=".9"/><circle cx="9" cy="18" r=".9"/><circle cx="15" cy="18" r=".9"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></symbol>
+<symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M10 9.5v5l4.5-2.5z"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3 7.5 9 6 9-6"/></symbol>
+<symbol id="i-form" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-updown" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 12.5A1.5 1.5 0 0 0 8.5 21h7a1.5 1.5 0 0 0 1.5-1.5L18 7"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+<symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+<symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.6 2.6 2.5 4.2 5 4.5"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4.5"/><path d="M10 9.5v5l4.5-2.5z"/></symbol>
+<symbol id="i-badge" viewBox="0 0 24 24"><path d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8 1-2.8-1-2.8 2.4-1.8.9-2.9 3 .2z"/><path d="m8.5 12 2.3 2.3 4.7-4.6"/></symbol>
+</defs></svg>
+<div style="flex: 999 1 560px; min-width: 0; padding: 24px 48px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<a href="Landing.dc.html" style="font: 700 22px Inter, sans-serif; letter-spacing: -0.03em; text-decoration: none">linkify<span style="color: #ea580c">.</span></a>
+<span style="font-size: 12px; color: #616060">Step {{ stepNo }} of 3</span>
+</div>
+
+<div style="max-width: 500px; width: 100%; display: flex; flex-direction: column; gap: 28px; flex: 1; align-self: center">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px" aria-label="Progress">
+<sc-for list="{{ dots }}" as="d" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 8px"><span style="height: 6px; border-radius: 9999px; background: {{ d.bg }}"></span><span class="lbl" style="color: {{ d.ink }}">{{ d.n }}</span></div></sc-for>
+</div>
+
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px"><h1 style="font-size: 48px; line-height: 1.02; letter-spacing: -0.035em">Claim your link.</h1><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3d3b3b">This is the address you'll put in your bio. You can change it later.</p></div>
+<label style="display: flex; flex-direction: column; gap: 8px"><span class="lbl" style="color: #3d3b3b">Username</span>
+<span style="display: flex; align-items: center; height: 52px; padding: 0 6px 0 16px; border: 1px solid #f97316; border-radius: 14px; box-shadow: 0 0 0 3px #ffedd5; box-sizing: border-box; font-size: 15px"><span style="color: #616060">linkify.co/</span><input value="lunestudio" aria-label="Username" style="flex: 1; min-width: 0; border: 0; height: 40px; font: 15px 'Geist Mono', monospace; outline: none"><span style="width: 28px; height: 28px; border-radius: 50%; background: #e2f8f5; color: #0a6f66; display: flex; align-items: center; justify-content: center"><svg class="ic" style="width: 14px; height: 14px; stroke-width: 2.4"><use href="#i-check"></use></svg></span></span>
+<span style="font-size: 12px; color: #0a6f66">linkify.co/lunestudio is available</span></label>
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: #faf9f7; border: 1px solid #efece9; font-size: 13px"><span class="tile" style="width: 32px; height: 32px; border-radius: 8px; background: #fff; border: 1px solid #e7e4e0"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-globe"></use></svg></span><span style="flex: 1">Europe/Bucharest</span><span class="chip">Detected</span></div>
+<p style="margin: 0; font-size: 12px; color: #616060">Reserved names like dashboard, api, pricing and sign-in can't be used.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 12px"><h1 style="font-size: 48px; line-height: 1.02; letter-spacing: -0.035em">Start from something.</h1><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3d3b3b">Bring in your photo, bio and links, or start blank.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px" role="radiogroup" aria-label="Starting point">
+<sc-for list="{{ sources }}" as="o" hint-placeholder-count="3">
+<button class="opt" role="radio" aria-checked="{{ o.sel }}" onClick="{{ o.pick }}" style="border: 1px solid {{ o.border }}; background: {{ o.bg }}; box-shadow: {{ o.ring }}"><span class="tile" style="width: 40px; height: 40px; background: {{ o.tileBg }}; color: {{ o.tileInk }}"><svg class="ic"><use href="#i-{{ o.icon }}"></use></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font: 600 15px Inter, sans-serif; letter-spacing: -0.01em; color: #141414">{{ o.t }}</span><span style="font-size: 12px; color: #616060; line-height: 1.5">{{ o.d }}</span></span><span style="width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box; border: {{ o.radio }}; flex: none"></span></button>
+</sc-for>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px"><span class="lbl" style="color: #3d3b3b">Instagram handle</span><input class="in" value="@lunestudio" style="height: 48px"></label>
+</div>
+</sc-if>
+
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 12px"><h1 style="font-size: 48px; line-height: 1.02; letter-spacing: -0.035em">Pick a starting look.</h1><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3d3b3b">One of 60 themes. Fonts, colors and buttons stay editable.</p></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ themes }}" as="t" hint-placeholder-count="8">
+<button onClick="{{ t.pick }}" aria-pressed="{{ t.sel }}" style="padding: 6px; border-radius: 16px; border: 1px solid {{ t.border }}; box-shadow: {{ t.ring }}; background: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 6px"><span style="height: 84px; border-radius: 10px; background: {{ t.bg }}; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 12px"><span style="height: 9px; border-radius: 9999px; background: {{ t.btn }}"></span><span style="height: 9px; border-radius: 9999px; background: {{ t.btn }}"></span></span><span style="font-size: 11px; padding: 2px 4px 4px; text-align: left; letter-spacing: .04em; text-transform: uppercase; color: #141414">{{ t.n }}</span></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<div style="display: flex; gap: 10px; margin-top: auto; flex-wrap: wrap">
+<sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><button class="btn lg" onClick="{{ back }}"><svg class="ic" style="width: 16px; height: 16px; transform: rotate(180deg)"><use href="#i-arrow"></use></svg>Back</button></sc-if>
+<sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}"><button class="btn bp lg" onClick="{{ next }}" style="flex: 1">Continue<svg class="ic" style="width: 16px; height: 16px"><use href="#i-arrow"></use></svg></button></sc-if>
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}"><a href="Editor.dc.html" class="btn bp lg" style="flex: 1">Open my editor<svg class="ic" style="width: 16px; height: 16px"><use href="#i-arrow"></use></svg></a></sc-if>
+</div>
+</div>
+</div>
+
+<div style="flex: 1 1 420px; border-radius: 24px; background: #f4f2ef; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 48px 24px; box-sizing: border-box">
+<span class="chip c-ol"><span style="width: 6px; height: 6px; border-radius: 50%; background: #0dc0af"></span>Live preview</span>
+<div class="phone"><div class="screen" style="background: {{ pBg }}; padding: 60px 20px 20px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="width: 76px; height: 76px; border-radius: 50%; background: #fff7ed; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; font: 600 24px Inter, sans-serif; color: #9a3412">LS</div>
+<div style="font: 700 19px Inter, sans-serif; color: {{ pInk }}; letter-spacing: -0.02em">Lune Studio</div>
+<div style="font: 13px Inter, sans-serif; color: {{ pInk }}; opacity: .8">linkify.co/lunestudio</div>
+<div style="width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 14px">
+<span style="display: block; padding: 13px; border-radius: 9999px; background: {{ pBtn }}; color: {{ pBtnInk }}; text-align: center; font: 500 13px Inter, sans-serif">Portfolio</span>
+<span style="display: block; padding: 13px; border-radius: 9999px; background: {{ pBtn }}; color: {{ pBtnInk }}; text-align: center; font: 500 13px Inter, sans-serif">Shop prints</span>
+<span style="display: block; padding: 13px; border-radius: 9999px; background: {{ pBtn }}; color: {{ pBtnInk }}; text-align: center; font: 500 13px Inter, sans-serif">Get in touch</span>
+</div>
+</div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 1, src: 0, theme: 0 }; }
+  renderVals() {
+    const s = this.state;
+    const T = [
+      { n: 'Sunset', bg: 'linear-gradient(180deg,#fdba74,#fb7185 60%,#a855f7)', btn: '#ffffff', ink: '#1c1917', bink: '#1c1917' },
+      { n: 'Paper', bg: '#faf7f2', btn: '#1c1917', ink: '#1c1917', bink: '#ffffff' },
+      { n: 'Midnight', bg: '#0f172a', btn: '#f8fafc', ink: '#f8fafc', bink: '#0f172a' },
+      { n: 'Sage', bg: '#dfe7d8', btn: '#2f3e2c', ink: '#1f2a1d', bink: '#ffffff' },
+      { n: 'Gingham', bg: 'repeating-linear-gradient(0deg,#fecdd3 0 12px,#fff1f2 12px 24px)', btn: '#be123c', ink: '#4c0519', bink: '#ffffff' },
+      { n: 'Ocean', bg: 'linear-gradient(180deg,#bae6fd,#2563eb)', btn: '#ffffff', ink: '#0c1a33', bink: '#0c1a33' },
+      { n: 'Mono', bg: '#ffffff', btn: '#000000', ink: '#000000', bink: '#ffffff' },
+      { n: 'Lilac', bg: '#ede9fe', btn: '#5b21b6', ink: '#2e1065', bink: '#ffffff' }
+    ];
+    const S = [
+      { t: 'Import from Instagram', d: 'Pulls your photo, bio and links from recent captions.', icon: 'insta' },
+      { t: 'Import an existing link page', d: 'Paste a link-in-bio URL; links, socials and bio come over.', icon: 'link' },
+      { t: 'Start from scratch', d: 'An empty page with your username and photo.', icon: 'plus' }
+    ];
+    const th = T[s.theme];
+    return {
+      stepNo: s.step, s1: s.step === 1, s2: s.step === 2, s3: s.step === 3,
+      canBack: s.step > 1, notLast: s.step < 3,
+      next: () => this.setState({ step: Math.min(3, s.step + 1) }),
+      back: () => this.setState({ step: Math.max(1, s.step - 1) }),
+      dots: ['Username', 'Import', 'Theme'].map((n, i) => ({ n, bg: i < s.step ? '#f97316' : '#e7e4e0', ink: i < s.step ? '#141414' : '#616060' })),
+      sources: S.map((o, i) => {
+        const on = i === s.src;
+        return { ...o, sel: on ? 'true' : 'false', border: on ? '#f97316' : '#e7e4e0', bg: on ? '#fff7ed' : '#ffffff', ring: on ? '0 0 0 3px #ffedd5' : 'none',
+          tileBg: on ? '#ffedd5' : '#f2f0ee', tileInk: on ? '#9a3412' : '#141414', radio: on ? '6px solid #f97316' : '1.5px solid #c5c2bd',
+          pick: () => this.setState({ src: i }) };
+      }),
+      themes: T.map((t, i) => ({ ...t, sel: i === s.theme ? 'true' : 'false', border: i === s.theme ? '#f97316' : '#e7e4e0', ring: i === s.theme ? '0 0 0 3px #ffedd5' : 'none', pick: () => this.setState({ theme: i }) })),
+      pBg: th.bg, pBtn: th.btn, pInk: th.ink, pBtnInk: th.bink
+    };
+  }
+}
+</script>
+</body>
+</html>

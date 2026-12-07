@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Linkify landing page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;color:#141414;font-family:'Geist Mono',ui-monospace,monospace;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Inter,sans-serif;letter-spacing:-0.025em;margin:0;font-weight:600;color:#141414}
+a{color:inherit}button,select,input{font-family:inherit}
+.lbl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#616060}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:9999px;border:1px solid #d2ceca;background:#fff;color:#141414;font:500 12px 'Geist Mono',monospace;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-sizing:border-box;white-space:nowrap;box-shadow:0 1px 2px rgba(20,20,20,.05);transition:background 150ms ease-out,border-color 150ms ease-out}
+.btn:hover{background:#faf9f7;border-color:#9e9e9e}.btn:disabled{opacity:.45;cursor:not-allowed}.bp{background:#f97316;border-color:#f97316;color:#000}.bp:hover{background:#ea580c;border-color:#ea580c}
+.bk{background:#141414;border-color:#141414;color:#fff}.bk:hover{background:#3d3b3b;border-color:#3d3b3b}.bg{background:transparent;border-color:transparent;box-shadow:none}.bg:hover{background:#f2f0ee;border-color:transparent}
+.bd{color:#b91c1c;border-color:#f1c4c4}.bd:hover{background:#fef2f2;border-color:#dc2626}.bdd{background:#dc2626;border-color:#dc2626;color:#fff}.bdd:hover{background:#b91c1c;border-color:#b91c1c}
+.lg{height:52px;padding:0 26px;font-size:13px}.sm{height:36px;padding:0 14px;font-size:11px}.ib{width:44px;padding:0}.sm.ib{width:36px}
+.in{height:44px;width:100%;box-sizing:border-box;border:1px solid #d2ceca;border-radius:12px;padding:0 14px;font:13px 'Geist Mono',monospace;background:#fff;color:#141414;transition:border-color 150ms ease-out,box-shadow 150ms ease-out}
+.in:hover{border-color:#9e9e9e}.in:focus{outline:none;border-color:#f97316;box-shadow:0 0 0 3px #ffedd5}
+.card{background:#fff;border:1px solid #e7e4e0;border-radius:16px;box-shadow:0 1px 2px rgba(20,20,20,.04)}
+.seg{display:flex;padding:4px;gap:2px;background:#f2f0ee;border-radius:9999px}.seg button{flex:1;height:34px;border:0;border-radius:9999px;background:transparent;color:#616060;font:500 11px 'Geist Mono',monospace;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background 150ms ease-out}
+.seg .on{background:#fff;color:#141414;box-shadow:0 1px 3px rgba(20,20,20,.12),0 0 0 1px rgba(20,20,20,.04)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:9999px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;background:#f2f0ee;color:#3d3b3b;white-space:nowrap;box-sizing:border-box}
+.c-ac{background:#ffedd5;color:#9a3412}.c-ok{background:#e2f8f5;color:#0a6f66}.c-er{background:#fee2e2;color:#b91c1c}.c-pro{background:#f97316;color:#000}.c-ol{background:#fff;box-shadow:inset 0 0 0 1px #d2ceca}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tile{width:36px;height:36px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:none;background:#f2f0ee;color:#141414}
+.sw{width:36px;height:20px;border-radius:9999px;border:0;padding:0;position:relative;cursor:pointer;flex:none;background:#d2ceca;transition:background 150ms ease-out}.sw.on{background:#f97316}.sw span{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left 150ms ease-out}.sw.on span{left:18px}
+.phone{position:relative;width:300px;height:612px;box-sizing:border-box;padding:10px;border-radius:48px;background:#161616;box-shadow:0 30px 60px -24px rgba(20,20,20,.45);flex:none}.phone:before{content:'';position:absolute;top:18px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:9999px;background:#161616;z-index:2}.screen{height:100%;border-radius:38px;overflow:hidden;position:relative}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #005fcc;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body{background:#fff}.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 40px;box-sizing:border-box}.sec{padding:112px 0}.nl{font-size:12px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;color:#3d3b3b;padding:8px 12px;border-radius:9999px}.nl:hover{background:#f2f0ee}
+.pl{display:block;padding:12px 16px;border-radius:9999px;background:#fff;color:#1c1917;text-align:center;font:500 13px Inter,sans-serif}.fq{border-radius:16px;background:#faf9f7;border:1px solid #efece9;padding:20px 24px}.fq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font:600 18px Inter,sans-serif;letter-spacing:-0.015em}.fq summary::-webkit-details-marker{display:none}
+</style>
+</helmet>
+<div style="width: 100%; padding-top: 16px">
+<svg width="0" height="0" style="position: absolute; overflow: hidden" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+<symbol id="i-blocks" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="3" y="13" width="7" height="7" rx="2"/><path d="M14 6h7M14 9.5h4M14 15h7M14 18.5h4"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20.5 14v.01M14 20.5h.01M17 20.5h3.5V17"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6 15h4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h9"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r=".9"/><circle cx="15" cy="6" r=".9"/><circle cx="9" cy="12" r=".9"/><circle cx="15" cy="12" r=".9"/><circle cx="9" cy="18" r=".9"/><circle cx="15" cy="18" r=".9"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></symbol>
+<symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M10 9.5v5l4.5-2.5z"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3 7.5 9 6 9-6"/></symbol>
+<symbol id="i-form" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-updown" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 12.5A1.5 1.5 0 0 0 8.5 21h7a1.5 1.5 0 0 0 1.5-1.5L18 7"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+<symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+<symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.6 2.6 2.5 4.2 5 4.5"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4.5"/><path d="M10 9.5v5l4.5-2.5z"/></symbol>
+<symbol id="i-badge" viewBox="0 0 24 24"><path d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8 1-2.8-1-2.8 2.4-1.8.9-2.9 3 .2z"/><path d="m8.5 12 2.3 2.3 4.7-4.6"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+<nav style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 8px 8px 22px; border: 1px solid #e7e4e0; border-radius: 9999px; background: #fff; box-shadow: 0 1px 2px rgba(20,20,20,.04)">
+<div style="font: 700 22px Inter, sans-serif; letter-spacing: -0.03em">linkify<span style="color: #ea580c">.</span></div>
+<div style="display: flex; gap: 4px; flex-wrap: wrap"><a href="#features" class="nl">Features</a><a href="#compare" class="nl">Compare</a><a href="#pricing" class="nl">Pricing</a><a href="#faq" class="nl">FAQ</a></div>
+<div style="display: flex; gap: 6px"><a href="#" class="btn bg">Log in</a><a href="Onboarding.dc.html" class="btn bp">Get started</a></div>
+</nav>
+</div>
+
+<section class="wrap" style="padding-top: 80px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<span class="chip c-ac" style="align-self: flex-start"><svg class="ic" style="width: 14px; height: 14px"><use href="#i-spark"></use></svg>Link in bio, grown into a mini site</span>
+<h1 style="font-size: 84px; line-height: 0.98; letter-spacing: -0.04em">One link for everything you make.</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3d3b3b; max-width: 540px">Links, folders, tabs, forms, embeds and files on one page at linkify.co/you. Edit it live, see who visits, and collect emails without another tool.</p>
+<form style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; max-width: 560px; padding: 6px 6px 6px 20px; border: 1px solid #d2ceca; border-radius: 30px; background: #fff; box-shadow: 0 1px 2px rgba(20,20,20,.05), 0 8px 24px -12px rgba(20,20,20,.12)">
+<label style="flex: 1 1 260px; display: flex; align-items: center; min-width: 0; font-size: 15px"><span style="color: #616060">linkify.co/</span><input aria-label="Choose your username" placeholder="yourname" style="flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; font: 15px 'Geist Mono', monospace; color: #141414; outline: none"></label>
+<a href="Onboarding.dc.html" class="btn bp lg" style="height: 48px">Claim your link<svg class="ic" style="width: 16px; height: 16px"><use href="#i-arrow"></use></svg></a>
+</form>
+<div style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; color: #3d3b3b">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 50%; background: #e2f8f5; color: #0a6f66; display: flex; align-items: center; justify-content: center"><svg class="ic" style="width: 12px; height: 12px; stroke-width: 2.4"><use href="#i-check"></use></svg></span>Custom domains</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 50%; background: #e2f8f5; color: #0a6f66; display: flex; align-items: center; justify-content: center"><svg class="ic" style="width: 12px; height: 12px; stroke-width: 2.4"><use href="#i-check"></use></svg></span>Instagram auto-sync</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 50%; background: #e2f8f5; color: #0a6f66; display: flex; align-items: center; justify-content: center"><svg class="ic" style="width: 12px; height: 12px; stroke-width: 2.4"><use href="#i-check"></use></svg></span>Forms &amp; lead capture</span>
+</div>
+</div>
+<div style="flex: 1 1 420px; position: relative; display: flex; justify-content: center; padding: 48px 24px; border-radius: 32px; background: #f4f2ef; box-sizing: border-box">
+<div class="phone"><div class="screen" style="background: linear-gradient(180deg, #fdba74 0%, #fb7185 58%, #a855f7 100%); padding: 56px 20px 20px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="width: 76px; height: 76px; border-radius: 50%; background: #fff7ed; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; font: 600 26px Inter, sans-serif; color: #9a3412">LS</div>
+<div style="font: 700 20px Inter, sans-serif; color: #1c1917; letter-spacing: -0.02em">Lune Studio</div>
+<div style="font: 13px Inter, sans-serif; color: #44403c">Design-first ceramics</div>
+<div style="display: flex; gap: 10px; margin: 4px 0 6px; color: #1c1917"><svg class="ic"><use href="#i-insta"></use></svg><svg class="ic"><use href="#i-tiktok"></use></svg><svg class="ic"><use href="#i-yt"></use></svg><svg class="ic"><use href="#i-mail"></use></svg></div>
+<div style="width: 100%; display: flex; flex-direction: column; gap: 10px"><span class="pl">Portfolio</span><span class="pl">Latest work</span><span class="pl">Shop prints</span><span class="pl">Get in touch</span></div>
+</div></div>
+<div style="position: absolute; left: -12px; bottom: 72px; width: 232px; background: #fff; border-radius: 16px; padding: 12px; display: flex; gap: 12px; align-items: center; box-shadow: 0 10px 28px -8px rgba(20,20,20,.18), 0 0 0 1px rgba(20,20,20,.05)"><span class="tile" style="background: #ffedd5; color: #9a3412"><svg class="ic"><use href="#i-mail"></use></svg></span><span style="display: flex; flex-direction: column; gap: 2px; font-size: 12px"><span class="lbl">New lead · now</span><span>Priya joined your list</span></span></div>
+<div style="position: absolute; right: -12px; top: 72px; width: 196px; background: #141414; color: #fff; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 10px 28px -8px rgba(20,20,20,.35)"><span class="lbl" style="color: #c5c2bd">This week</span><span style="font: 600 22px Inter, sans-serif; letter-spacing: -0.02em">[1,284] views</span><span style="font-size: 12px; color: #c5c2bd">[312] link clicks</span></div>
+</div>
+</section>
+
+<section id="features" class="sec" style="padding-top: 48px">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap"><h2 style="font-size: 60px; line-height: 1; letter-spacing: -0.035em; max-width: 680px">More than a link in bio.</h2><p style="margin: 0; max-width: 380px; font-size: 15px; line-height: 1.6; color: #3d3b3b">Customize it, automate it, organize it, and grow it, all from one page.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="padding: 28px; border-radius: 24px; background: #faf9f7; border: 1px solid #efece9; display: flex; flex-direction: column; gap: 14px"><span class="tile" style="width: 44px; height: 44px; background: #ffedd5; color: #9a3412"><svg class="ic"><use href="#i-palette"></use></svg></span><h3 style="font-size: 20px">Make it yours</h3><p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3d3b3b">60 themes, fonts, button styles, backgrounds and per-block overrides.</p></div>
+<div style="padding: 28px; border-radius: 24px; background: #faf9f7; border: 1px solid #efece9; display: flex; flex-direction: column; gap: 14px"><span class="tile" style="width: 44px; height: 44px; background: #ffedd5; color: #9a3412"><svg class="ic"><use href="#i-insta"></use></svg></span><h3 style="font-size: 20px">Auto-publish from Instagram</h3><p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3d3b3b">Links in new post captions become blocks on your page.</p></div>
+<div style="padding: 28px; border-radius: 24px; background: #faf9f7; border: 1px solid #efece9; display: flex; flex-direction: column; gap: 14px"><span class="tile" style="width: 44px; height: 44px; background: #ffedd5; color: #9a3412"><svg class="ic"><use href="#i-folder"></use></svg></span><h3 style="font-size: 20px">Group links into folders</h3><p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3d3b3b">Collapsible, grid or carousel folders keep long pages easy to scan.</p></div>
+<div style="padding: 28px; border-radius: 24px; background: #faf9f7; border: 1px solid #efece9; display: flex; flex-direction: column; gap: 14px"><span class="tile" style="width: 44px; height: 44px; background: #ffedd5; color: #9a3412"><svg class="ic"><use href="#i-blocks"></use></svg></span><h3 style="font-size: 20px">Grow into a whole site</h3><p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3d3b3b">Tabs and navigation turn one page into a small website.</p></div>
+</div>
+</div>
+</section>
+
+<section class="wrap">
+<div style="border-radius: 32px; background: #141414; color: #fff; padding: 64px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px">
+<span class="chip" style="align-self: flex-start; background: #262626; color: #dedcda">Live editor</span>
+<h2 style="font-size: 52px; line-height: 1.02; letter-spacing: -0.035em; color: #fff">Edit it live, see it instantly.</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #c5c2bd">Swap a layout, change a title, recolor the page. Every edit shows in the phone preview as you type and saves itself.</p>
+<a href="Editor.dc.html" class="btn bp" style="align-self: flex-start">Open the editor<svg class="ic" style="width: 16px; height: 16px"><use href="#i-arrow"></use></svg></a>
+</div>
+<div style="flex: 999 1 540px; min-width: 0; border-radius: 24px; background: #1f1f1f; border: 1px solid #2e2e2e; padding: 12px; display: grid; grid-template-columns: 190px minmax(0, 1fr) 170px; gap: 12px; min-height: 340px; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 12px"><span class="lbl" style="color: #9e9e9e; padding: 6px 4px">Blocks</span><span style="display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 12px; background: #2a1c12; box-shadow: inset 0 0 0 1px #f97316"><svg class="ic" style="width: 14px; height: 14px; color: #fdba74"><use href="#i-folder"></use></svg>Portfolio</span><span style="display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 12px; background: #262626"><svg class="ic" style="width: 14px; height: 14px; color: #9e9e9e"><use href="#i-link"></use></svg>Latest work</span><span style="display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 12px; background: #262626"><svg class="ic" style="width: 14px; height: 14px; color: #9e9e9e"><use href="#i-link"></use></svg>Shop prints</span><span style="display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 12px; border: 1px dashed #3d3b3b; color: #9e9e9e"><svg class="ic" style="width: 14px; height: 14px"><use href="#i-plus"></use></svg>Add block</span></div>
+<div style="border-radius: 16px; background: #141414; display: flex; align-items: center; justify-content: center; padding: 16px"><div style="width: 150px; height: 290px; border-radius: 28px; padding: 6px; background: #000; box-sizing: border-box"><div style="height: 100%; border-radius: 22px; background: linear-gradient(180deg, #fdba74, #fb7185 60%, #a855f7); display: flex; flex-direction: column; gap: 8px; padding: 54px 12px; box-sizing: border-box"><span style="height: 24px; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 2px #f97316"></span><span style="height: 22px; border-radius: 9999px; background: #fff"></span><span style="height: 22px; border-radius: 9999px; background: #fff"></span></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 12px"><span class="lbl" style="color: #9e9e9e; padding: 6px 4px">Inspector</span><span style="padding: 10px; border-radius: 12px; background: #262626; display: flex; justify-content: space-between">Layout<span style="color: #c5c2bd">Grid</span></span><span style="padding: 10px; border-radius: 12px; background: #262626; display: flex; justify-content: space-between">Animate<span style="color: #c5c2bd">Pulse</span></span><span style="padding: 10px; border-radius: 12px; background: #262626; display: flex; justify-content: space-between">Radius<span style="color: #c5c2bd">Pill</span></span><span style="display: flex; align-items: center; gap: 6px; padding: 4px; color: #5eead4"><span style="width: 6px; height: 6px; border-radius: 50%; background: #0dc0af"></span>Saved</span></div>
+</div>
+</div>
+</section>
+
+<section id="compare" class="sec">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap"><h2 style="font-size: 60px; line-height: 1; letter-spacing: -0.035em">How Linkify compares.</h2><p style="margin: 0; max-width: 380px; font-size: 15px; line-height: 1.6; color: #3d3b3b">Block types and controls you won't find in a typical link-in-bio tool.</p></div>
+<div class="card" style="border-radius: 24px; overflow: hidden">
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px">
+<thead><tr style="background: #faf9f7"><th class="lbl" style="text-align: left; padding: 16px 28px; font-weight: 500">Feature</th><th class="lbl" style="text-align: center; padding: 16px 28px; font-weight: 600; color: #9a3412; background: #fff7ed; width: 180px">Linkify</th><th class="lbl" style="text-align: center; padding: 16px 28px; font-weight: 500; width: 180px">Typical tool</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #efece9"><td style="padding: 16px 28px">Folder organization</td><td style="text-align: center; background: #fff7ed"><svg class="ic" style="color: #0a6f66; stroke-width: 2.2"><use href="#i-check"></use></svg></td><td style="text-align: center; color: #9e9e9e"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-minus"></use></svg></td></tr>
+<tr style="border-top: 1px solid #efece9"><td style="padding: 16px 28px">Multi-tab navigation</td><td style="text-align: center; background: #fff7ed"><svg class="ic" style="color: #0a6f66; stroke-width: 2.2"><use href="#i-check"></use></svg></td><td style="text-align: center; color: #9e9e9e"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-minus"></use></svg></td></tr>
+<tr style="border-top: 1px solid #efece9"><td style="padding: 16px 28px">Form &amp; mailing-list blocks</td><td style="text-align: center; background: #fff7ed"><svg class="ic" style="color: #0a6f66; stroke-width: 2.2"><use href="#i-check"></use></svg></td><td style="text-align: center; color: #9e9e9e"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-minus"></use></svg></td></tr>
+<tr style="border-top: 1px solid #efece9"><td style="padding: 16px 28px">Sync links from Instagram posts</td><td style="text-align: center; background: #fff7ed"><svg class="ic" style="color: #0a6f66; stroke-width: 2.2"><use href="#i-check"></use></svg></td><td style="text-align: center; color: #9e9e9e"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-minus"></use></svg></td></tr>
+<tr style="border-top: 1px solid #efece9"><td style="padding: 16px 28px">Scheduled blocks &amp; Skip-to-Link</td><td style="text-align: center; background: #fff7ed"><svg class="ic" style="color: #0a6f66; stroke-width: 2.2"><use href="#i-check"></use></svg></td><td style="text-align: center; font-size: 12px; color: #616060">Limited</td></tr>
+<tr style="border-top: 1px solid #efece9"><td style="padding: 16px 28px">Custom domain</td><td style="text-align: center; background: #fff7ed"><span class="chip c-pro">Pro</span></td><td style="text-align: center; color: #9e9e9e"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-minus"></use></svg></td></tr>
+<tr style="border-top: 1px solid #efece9"><td style="padding: 16px 28px">Multiple profiles &amp; collaborators</td><td style="text-align: center; background: #fff7ed"><span class="chip c-pro">Pro</span></td><td style="text-align: center; font-size: 12px; color: #616060">Enterprise</td></tr>
+<tr style="border-top: 1px solid #efece9"><td style="padding: 16px 28px">QR codes with scan stats</td><td style="text-align: center; background: #fff7ed"><svg class="ic" style="color: #0a6f66; stroke-width: 2.2"><use href="#i-check"></use></svg></td><td style="text-align: center; font-size: 12px; color: #616060">Limited</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<section id="pricing" class="sec" style="padding-top: 0">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap"><div style="display: flex; flex-direction: column; gap: 14px"><h2 style="font-size: 60px; line-height: 1; letter-spacing: -0.035em">Simple pricing.</h2><p style="margin: 0; font-size: 15px; color: #3d3b3b">Try free for 14 days. Cancel anytime.</p></div><div class="seg"><button class="on">Monthly</button><button>Annual · 2 months free</button></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<div style="border-radius: 24px; border: 1px solid #e7e4e0; background: #fff; padding: 32px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 1px 2px rgba(20,20,20,.04)">
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 22px">Starter</h3><p style="margin: 0; font-size: 14px; color: #616060">Everything you need for one great page.</p></div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font: 600 48px Inter, sans-serif; letter-spacing: -0.035em">[YOUR PRICE]</span><span style="color: #616060; font-size: 13px">/month</span></div>
+<a href="Onboarding.dc.html" class="btn lg">Start free trial</a>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px; padding-top: 22px; border-top: 1px solid #efece9">
+<span style="display: flex; gap: 10px; align-items: center"><svg class="ic" style="width: 16px; height: 16px; color: #0a6f66; stroke-width: 2.2"><use href="#i-check"></use></svg>Unlimited blocks and socials</span>
+<span style="display: flex; gap: 10px; align-items: center"><svg class="ic" style="width: 16px; height: 16px; color: #0a6f66; stroke-width: 2.2"><use href="#i-check"></use></svg>60 themes and advanced styling</span>
+<span style="display: flex; gap: 10px; align-items: center"><svg class="ic" style="width: 16px; height: 16px; color: #0a6f66; stroke-width: 2.2"><use href="#i-check"></use></svg>Analytics, Meta Pixel, GA4</span>
+<span style="display: flex; gap: 10px; align-items: center"><svg class="ic" style="width: 16px; height: 16px; color: #0a6f66; stroke-width: 2.2"><use href="#i-check"></use></svg>Tabs, folders and forms</span>
+<span style="display: flex; gap: 10px; align-items: center"><svg class="ic" style="width: 16px; height: 16px; color: #0a6f66; stroke-width: 2.2"><use href="#i-check"></use></svg>QR codes</span>
+</div>
+</div>
+<div style="border-radius: 24px; border: 2px solid #f97316; background: #fff; padding: 31px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 0 0 6px #fff7ed, 0 20px 40px -24px rgba(234,88,12,.35)">
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; align-items: center"><h3 style="font-size: 22px">Pro</h3><span class="chip c-pro">Most popular</span></div><p style="margin: 0; font-size: 14px; color: #616060">For creators and teams running several brands.</p></div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font: 600 48px Inter, sans-serif; letter-spacing: -0.035em">[YOUR PRICE]</span><span style="color: #616060; font-size: 13px">/month</span></div>
+<a href="Onboarding.dc.html" class="btn bp lg">Start free trial</a>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px; padding-top: 22px; border-top: 1px solid #efece9">
+<span style="display: flex; gap: 10px; align-items: center"><svg class="ic" style="width: 16px; height: 16px; color: #0a6f66; stroke-width: 2.2"><use href="#i-check"></use></svg>Everything in Starter</span>
+<span style="display: flex; gap: 10px; align-items: center"><svg class="ic" style="width: 16px; height: 16px; color: #0a6f66; stroke-width: 2.2"><use href="#i-check"></use></svg>Multiple profiles and collaborators</span>
+<span style="display: flex; gap: 10px; align-items: center"><svg class="ic" style="width: 16px; height: 16px; color: #0a6f66; stroke-width: 2.2"><use href="#i-check"></use></svg>Custom domains</span>
+<span style="display: flex; gap: 10px; align-items: center"><svg class="ic" style="width: 16px; height: 16px; color: #0a6f66; stroke-width: 2.2"><use href="#i-check"></use></svg>Direct links to tabs</span>
+<span style="display: flex; gap: 10px; align-items: center"><svg class="ic" style="width: 16px; height: 16px; color: #0a6f66; stroke-width: 2.2"><use href="#i-check"></use></svg>Custom social share previews</span>
+<span style="display: flex; gap: 10px; align-items: center"><svg class="ic" style="width: 16px; height: 16px; color: #0a6f66; stroke-width: 2.2"><use href="#i-check"></use></svg>Public API and beta features</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="faq" class="sec" style="padding-top: 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px"><h2 style="font-size: 48px; line-height: 1.02; letter-spacing: -0.035em">Questions, answered.</h2><p style="margin: 0; font-size: 14px; line-height: 1.6; color: #616060">Can't find it? <a href="#" style="color: #c2410c">Reach out anytime</a>.</p></div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<details open class="fq"><summary>What is Linkify?<span style="width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 1px solid #e7e4e0; display: flex; align-items: center; justify-content: center; flex: none"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-minus"></use></svg></span></summary><p style="margin: 12px 0 0; font-size: 14px; line-height: 1.7; color: #3d3b3b">A link-in-bio page that grows into a small website: links, images, embeds, forms, files and Instagram posts, organized in tabs and folders, shared from linkify.co/yourname or your own domain.</p></details>
+<details class="fq"><summary>How long does setup take?<span style="width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 1px solid #e7e4e0; display: flex; align-items: center; justify-content: center; flex: none"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-plus"></use></svg></span></summary></details>
+<details class="fq"><summary>Can I use my own domain?<span style="width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 1px solid #e7e4e0; display: flex; align-items: center; justify-content: center; flex: none"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-plus"></use></svg></span></summary></details>
+<details class="fq"><summary>Can I manage multiple profiles?<span style="width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 1px solid #e7e4e0; display: flex; align-items: center; justify-content: center; flex: none"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-plus"></use></svg></span></summary></details>
+<details class="fq"><summary>Do I get analytics?<span style="width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 1px solid #e7e4e0; display: flex; align-items: center; justify-content: center; flex: none"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-plus"></use></svg></span></summary></details>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-bottom: 24px">
+<div style="border-radius: 32px; background: #141414; color: #fff; padding: 72px 64px; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 14px"><h2 style="font-size: 56px; line-height: 1; letter-spacing: -0.035em; color: #fff">Claim your link.</h2><p style="margin: 0; font-size: 15px; color: #c5c2bd">Set up in about a minute. 14-day free trial.</p></div>
+<a href="Onboarding.dc.html" class="btn bp lg">Get started<svg class="ic" style="width: 16px; height: 16px"><use href="#i-arrow"></use></svg></a>
+</div>
+<footer style="display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 32px 8px 16px">
+<span style="font: 700 18px Inter, sans-serif; letter-spacing: -0.03em">linkify<span style="color: #ea580c">.</span></span>
+<div style="display: flex; gap: 4px; flex-wrap: wrap"><a href="#" class="nl">Customers</a><a href="#" class="nl">Pricing</a><a href="#" class="nl">Resources</a><a href="#" class="nl">Privacy</a><a href="#" class="nl">Terms</a></div>
+</footer>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4400}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

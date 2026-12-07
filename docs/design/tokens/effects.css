@@ -1,10 +1,15 @@
-/* Linkify borders, elevation, motion. Sharp corners everywhere. */
+/* Linkify borders, elevation, motion (v0.2, rounded).
+   Nested corners stay concentric: inner radius = outer radius − padding. */
 
 :root {
-  /* Radius — the system is square. 0 on everything. */
-  --radius-0: 0px;
-  /* Linkify deviation: buttons are fully rounded. */
-  --radius-pill: 9999px;
+  /* Radius — names match Tailwind/shadcn (rounded-lg = 12px). */
+  --radius-sm: 6px; /* checkbox, swatch */
+  --radius-md: 8px; /* thumbnails, small tiles, tooltips */
+  --radius-lg: 12px; /* inputs, list rows, nav items, menu items, icon tiles */
+  --radius-xl: 16px; /* cards, panels, menus, popovers, toasts */
+  --radius-2xl: 24px; /* dialogs, sheets, marketing cards */
+  --radius-3xl: 32px; /* feature bands */
+  --radius-full: 9999px; /* buttons, chips, switches, segmented controls */
 
   /* Borders */
   --border-w: 1px;
@@ -12,10 +17,16 @@
   --hairline-muted: 1px solid var(--border-muted);
   --hairline-dashed: 1px dashed var(--border-muted);
 
-  /* Elevation — flat system; separation comes from borders, not shadows */
+  /* Elevation — hairline first, quiet ink-tinted shadow second */
   --shadow-none: none;
-  --shadow-overlay: 0 0 0 1px var(--border); /* dialogs sit on a scrim, not a shadow */
-  --scrim: rgba(0, 0, 0, 0.6);
+  --shadow-xs: 0 1px 2px rgba(20, 20, 20, 0.05); /* cards, buttons */
+  --shadow-sm:
+    0 1px 3px rgba(20, 20, 20, 0.12), 0 0 0 1px rgba(20, 20, 20, 0.04); /* active segment */
+  --shadow-md:
+    0 10px 28px -8px rgba(20, 20, 20, 0.18), 0 0 0 1px rgba(20, 20, 20, 0.05); /* menus, popovers, toasts */
+  --shadow-lg:
+    0 30px 60px -24px rgba(20, 20, 20, 0.4), 0 0 0 1px rgba(20, 20, 20, 0.05); /* dialogs, sheets, device frames */
+  --scrim: rgba(20, 20, 20, 0.4); /* behind dialogs and sheets; no blur */
 
   /* Motion */
   --duration-fast: 150ms; /* @kind other */

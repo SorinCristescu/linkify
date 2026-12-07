@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Linkify design system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;color:#141414;font-family:'Geist Mono',ui-monospace,monospace;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Inter,sans-serif;letter-spacing:-0.025em;margin:0;font-weight:600;color:#141414}
+a{color:inherit}button,select,input{font-family:inherit}
+.lbl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#616060}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:9999px;border:1px solid #d2ceca;background:#fff;color:#141414;font:500 12px 'Geist Mono',monospace;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-sizing:border-box;white-space:nowrap;box-shadow:0 1px 2px rgba(20,20,20,.05);transition:background 150ms ease-out,border-color 150ms ease-out}
+.btn:hover{background:#faf9f7;border-color:#9e9e9e}.btn:disabled{opacity:.45;cursor:not-allowed}.bp{background:#f97316;border-color:#f97316;color:#000}.bp:hover{background:#ea580c;border-color:#ea580c}
+.bk{background:#141414;border-color:#141414;color:#fff}.bk:hover{background:#3d3b3b;border-color:#3d3b3b}.bg{background:transparent;border-color:transparent;box-shadow:none}.bg:hover{background:#f2f0ee;border-color:transparent}
+.bd{color:#b91c1c;border-color:#f1c4c4}.bd:hover{background:#fef2f2;border-color:#dc2626}.bdd{background:#dc2626;border-color:#dc2626;color:#fff}.bdd:hover{background:#b91c1c;border-color:#b91c1c}
+.lg{height:52px;padding:0 26px;font-size:13px}.sm{height:36px;padding:0 14px;font-size:11px}.ib{width:44px;padding:0}.sm.ib{width:36px}
+.in{height:44px;width:100%;box-sizing:border-box;border:1px solid #d2ceca;border-radius:12px;padding:0 14px;font:13px 'Geist Mono',monospace;background:#fff;color:#141414;transition:border-color 150ms ease-out,box-shadow 150ms ease-out}
+.in:hover{border-color:#9e9e9e}.in:focus{outline:none;border-color:#f97316;box-shadow:0 0 0 3px #ffedd5}
+.card{background:#fff;border:1px solid #e7e4e0;border-radius:16px;box-shadow:0 1px 2px rgba(20,20,20,.04)}
+.seg{display:flex;padding:4px;gap:2px;background:#f2f0ee;border-radius:9999px}.seg button{flex:1;height:34px;border:0;border-radius:9999px;background:transparent;color:#616060;font:500 11px 'Geist Mono',monospace;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background 150ms ease-out}
+.seg .on{background:#fff;color:#141414;box-shadow:0 1px 3px rgba(20,20,20,.12),0 0 0 1px rgba(20,20,20,.04)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:9999px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;background:#f2f0ee;color:#3d3b3b;white-space:nowrap;box-sizing:border-box}
+.c-ac{background:#ffedd5;color:#9a3412}.c-ok{background:#e2f8f5;color:#0a6f66}.c-er{background:#fee2e2;color:#b91c1c}.c-pro{background:#f97316;color:#000}.c-ol{background:#fff;box-shadow:inset 0 0 0 1px #d2ceca}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tile{width:36px;height:36px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:none;background:#f2f0ee;color:#141414}
+.sw{width:36px;height:20px;border-radius:9999px;border:0;padding:0;position:relative;cursor:pointer;flex:none;background:#d2ceca;transition:background 150ms ease-out}.sw.on{background:#f97316}.sw span{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left 150ms ease-out}.sw.on span{left:18px}
+.phone{position:relative;width:300px;height:612px;box-sizing:border-box;padding:10px;border-radius:48px;background:#161616;box-shadow:0 30px 60px -24px rgba(20,20,20,.45);flex:none}.phone:before{content:'';position:absolute;top:18px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:9999px;background:#161616;z-index:2}.screen{height:100%;border-radius:38px;overflow:hidden;position:relative}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #005fcc;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body{background:#ffffff}.sec{padding:72px 0;border-top:1px solid #efece9;display:flex;flex-direction:column;gap:28px}.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.sv{display:flex;flex-direction:column;gap:8px;padding:8px}.sv div:first-child{height:104px;border-radius:8px}.sv b{font:600 13px Inter,sans-serif;padding:4px 6px 0}.sv span{font-size:12px;color:#616060;padding:0 6px 6px}
+</style>
+</helmet>
+<div style="box-sizing: border-box; width: 100%; padding: 0 40px">
+<svg width="0" height="0" style="position: absolute; overflow: hidden" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+<symbol id="i-blocks" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="3" y="13" width="7" height="7" rx="2"/><path d="M14 6h7M14 9.5h4M14 15h7M14 18.5h4"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20.5 14v.01M14 20.5h.01M17 20.5h3.5V17"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6 15h4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h9"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r=".9"/><circle cx="15" cy="6" r=".9"/><circle cx="9" cy="12" r=".9"/><circle cx="15" cy="12" r=".9"/><circle cx="9" cy="18" r=".9"/><circle cx="15" cy="18" r=".9"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></symbol>
+<symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M10 9.5v5l4.5-2.5z"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3 7.5 9 6 9-6"/></symbol>
+<symbol id="i-form" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-updown" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 12.5A1.5 1.5 0 0 0 8.5 21h7a1.5 1.5 0 0 0 1.5-1.5L18 7"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+<symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+<symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.6 2.6 2.5 4.2 5 4.5"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4.5"/><path d="M10 9.5v5l4.5-2.5z"/></symbol>
+<symbol id="i-badge" viewBox="0 0 24 24"><path d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8 1-2.8-1-2.8 2.4-1.8.9-2.9 3 .2z"/><path d="m8.5 12 2.3 2.3 4.7-4.6"/></symbol>
+</defs></svg>
+<div style="max-width: 1280px; margin: 0 auto">
+
+<header style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 0; flex-wrap: wrap">
+<div style="font: 700 22px Inter, sans-serif; letter-spacing: -0.03em">linkify<span style="color: #ea580c">.</span></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="chip c-ac">Design system v0.2</span><span class="chip c-ol">Product chrome</span></div>
+</header>
+
+<section style="padding: 64px 0 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 48px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 20px"><span class="lbl">00 — Overview</span><h1 style="font-size: 72px; line-height: 1; letter-spacing: -0.035em">One link, built like an instrument.</h1></div>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.6; color: #3d3b3b">
+<p style="margin: 0">The system behind Linkify's own surfaces: landing, onboarding and the dashboard. Warm neutrals, one orange accent, soft rounded geometry and hairline borders with a quiet shadow scale.</p>
+<p style="margin: 0">Public profiles (linkify.co/&lt;username&gt;) use the creator's Theme instead. Every rule below is a token: change it once, in globals.css.</p>
+</div>
+</section>
+
+<section class="sec">
+<div class="sh"><div style="display: flex; flex-direction: column; gap: 10px"><span class="lbl">01</span><h2 style="font-size: 40px">Color</h2></div><p style="margin: 0; max-width: 460px; font-size: 13px; line-height: 1.6; color: #616060">Black text on orange (white fails contrast). Orange text uses #C2410C. Teal and red are status only.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px">
+<div class="card sv"><div style="background: #f97316; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font: 600 14px Inter, sans-serif">Aa</div><b>Accent</b><span>#F97316 · CTAs, active</span></div>
+<div class="card sv"><div style="background: #ea580c"></div><b>Accent strong</b><span>#EA580C · hover</span></div>
+<div class="card sv"><div style="background: #ffedd5"></div><b>Accent soft</b><span>#FFEDD5 · selected</span></div>
+<div class="card sv"><div style="background: #c2410c; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font: 600 14px Inter, sans-serif; color: #fff">Aa</div><b>Accent text</b><span>#C2410C · links on white</span></div>
+<div class="card sv"><div style="background: #0dc0af"></div><b>Success</b><span>#0DC0AF · text #0A6F66</span></div>
+<div class="card sv"><div style="background: #dc2626"></div><b>Danger</b><span>#DC2626 · text #B91C1C</span></div>
+<div class="card sv"><div style="background: #ffffff; box-shadow: inset 0 0 0 2px #005fcc"></div><b>Focus ring</b><span>#005FCC · keyboard</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); border-radius: 16px; overflow: hidden; border: 1px solid #e7e4e0">
+<div style="height: 96px; background: #ffffff; padding: 12px; font-size: 11px; box-sizing: border-box; line-height: 1.5">#FFFFFF<br>card</div>
+<div style="height: 96px; background: #faf9f7; padding: 12px; font-size: 11px; box-sizing: border-box; line-height: 1.5">#FAF9F7<br>canvas</div>
+<div style="height: 96px; background: #f4f2ef; padding: 12px; font-size: 11px; box-sizing: border-box; line-height: 1.5">#F4F2EF<br>shell</div>
+<div style="height: 96px; background: #e7e4e0; padding: 12px; font-size: 11px; box-sizing: border-box; line-height: 1.5">#E7E4E0<br>line</div>
+<div style="height: 96px; background: #d2ceca; padding: 12px; font-size: 11px; box-sizing: border-box; line-height: 1.5">#D2CECA<br>line strong</div>
+<div style="height: 96px; background: #9e9e9e; padding: 12px; font-size: 11px; box-sizing: border-box; line-height: 1.5">#9E9E9E<br>icons</div>
+<div style="height: 96px; background: #616060; padding: 12px; font-size: 11px; box-sizing: border-box; line-height: 1.5; color: #fff">#616060<br>muted text</div>
+<div style="height: 96px; background: #3d3b3b; padding: 12px; font-size: 11px; box-sizing: border-box; line-height: 1.5; color: #fff">#3D3B3B<br>body alt</div>
+<div style="height: 96px; background: #141414; padding: 12px; font-size: 11px; box-sizing: border-box; line-height: 1.5; color: #fff">#141414<br>ink</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="sh"><div style="display: flex; flex-direction: column; gap: 10px"><span class="lbl">02</span><h2 style="font-size: 40px">Type</h2></div><p style="margin: 0; max-width: 460px; font-size: 13px; line-height: 1.6; color: #616060">Inter for headings, tight and sentence case. Geist Mono for body, data, buttons and labels.</p></div>
+<div class="card" style="padding: 0 28px">
+<div style="display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid #efece9"><span class="lbl">Display · 80/1.0</span><span style="font: 600 80px/1 Inter, sans-serif; letter-spacing: -0.035em">Your page</span></div>
+<div style="display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid #efece9"><span class="lbl">H1 · 40/1.1</span><span style="font: 600 40px/1.1 Inter, sans-serif; letter-spacing: -0.03em">Blocks, tabs and folders</span></div>
+<div style="display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid #efece9"><span class="lbl">H2 · 28/1.15</span><span style="font: 600 28px/1.15 Inter, sans-serif; letter-spacing: -0.025em">Analytics, last 30 days</span></div>
+<div style="display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid #efece9"><span class="lbl">H3 · 16/1.3</span><span style="font: 600 16px/1.3 Inter, sans-serif; letter-spacing: -0.01em">Mailing list block</span></div>
+<div style="display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid #efece9"><span class="lbl">Body · 14/1.6</span><span style="font-size: 14px; line-height: 1.6">Visitors who join your list land in Audience, ready to export as CSV.</span></div>
+<div style="display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid #efece9"><span class="lbl">Small · 12 muted</span><span style="font-size: 12px; color: #616060">Saved 2 seconds ago</span></div>
+<div style="display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding: 22px 0"><span class="lbl">Label · 11 +0.06em</span><span class="lbl" style="color: #141414">Add block · View live</span></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="sh"><div style="display: flex; flex-direction: column; gap: 10px"><span class="lbl">03</span><h2 style="font-size: 40px">Shape, depth, space</h2></div><p style="margin: 0; max-width: 460px; font-size: 13px; line-height: 1.6; color: #616060">Names match Tailwind/shadcn (rounded-lg = 12px). Nested corners stay concentric: inner radius = outer radius − padding.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 96px; border-radius: 6px; background: #faf9f7; border: 1px solid #d2ceca"></div><b style="font: 600 13px Inter, sans-serif">sm · 6</b><span style="font-size: 12px; color: #616060">Checkbox, swatch</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 96px; border-radius: 8px; background: #faf9f7; border: 1px solid #d2ceca"></div><b style="font: 600 13px Inter, sans-serif">md · 8</b><span style="font-size: 12px; color: #616060">Thumbnails, tooltips</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 96px; border-radius: 12px; background: #faf9f7; border: 1px solid #d2ceca"></div><b style="font: 600 13px Inter, sans-serif">lg · 12</b><span style="font-size: 12px; color: #616060">Inputs, rows, nav, tiles</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 96px; border-radius: 16px; background: #faf9f7; border: 1px solid #d2ceca"></div><b style="font: 600 13px Inter, sans-serif">xl · 16</b><span style="font-size: 12px; color: #616060">Cards, panels, menus</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 96px; border-radius: 24px; background: #faf9f7; border: 1px solid #d2ceca"></div><b style="font: 600 13px Inter, sans-serif">2xl · 24</b><span style="font-size: 12px; color: #616060">Dialogs, sheets, marketing cards</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 96px; border-radius: 32px; background: #faf9f7; border: 1px solid #d2ceca"></div><b style="font: 600 13px Inter, sans-serif">3xl · 32</b><span style="font-size: 12px; color: #616060">Feature bands</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 96px; border-radius: 9999px; background: #faf9f7; border: 1px solid #d2ceca"></div><b style="font: 600 13px Inter, sans-serif">full</b><span style="font-size: 12px; color: #616060">Buttons, chips, switches</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; padding: 28px; border-radius: 24px; background: #f4f2ef">
+<div style="height: 120px; border-radius: 16px; background: #fff; border: 1px solid #e7e4e0; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><b style="font: 600 13px Inter, sans-serif">Flat · line</b><span style="font-size: 12px; color: #616060">Panels, tables, inputs</span></div>
+<div style="height: 120px; border-radius: 16px; background: #fff; border: 1px solid #e7e4e0; box-shadow: 0 1px 2px rgba(20,20,20,.06); padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><b style="font: 600 13px Inter, sans-serif">xs</b><span style="font-size: 12px; color: #616060">Cards, buttons</span></div>
+<div style="height: 120px; border-radius: 16px; background: #fff; box-shadow: 0 10px 28px -8px rgba(20,20,20,.18), 0 0 0 1px rgba(20,20,20,.05); padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><b style="font: 600 13px Inter, sans-serif">md</b><span style="font-size: 12px; color: #616060">Menus, popovers, toasts</span></div>
+<div style="height: 120px; border-radius: 24px; background: #fff; box-shadow: 0 30px 60px -24px rgba(20,20,20,.4), 0 0 0 1px rgba(20,20,20,.05); padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><b style="font: 600 13px Inter, sans-serif">lg</b><span style="font-size: 12px; color: #616060">Dialogs, device frames</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span style="width: 4px; height: 24px; border-radius: 9999px; background: #f97316"></span><span style="font-size: 11px; color: #616060">4</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span style="width: 8px; height: 24px; border-radius: 9999px; background: #f97316"></span><span style="font-size: 11px; color: #616060">8</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span style="width: 12px; height: 24px; border-radius: 9999px; background: #f97316"></span><span style="font-size: 11px; color: #616060">12</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span style="width: 16px; height: 24px; border-radius: 9999px; background: #f97316"></span><span style="font-size: 11px; color: #616060">16</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span style="width: 24px; height: 24px; border-radius: 9999px; background: #f97316"></span><span style="font-size: 11px; color: #616060">24</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span style="width: 32px; height: 24px; border-radius: 9999px; background: #f97316"></span><span style="font-size: 11px; color: #616060">32</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span style="width: 48px; height: 24px; border-radius: 9999px; background: #f97316"></span><span style="font-size: 11px; color: #616060">48</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span style="width: 64px; height: 24px; border-radius: 9999px; background: #f97316"></span><span style="font-size: 11px; color: #616060">64</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span style="width: 112px; height: 24px; border-radius: 9999px; background: #f97316"></span><span style="font-size: 11px; color: #616060">112 · section</span></div>
+<span style="font-size: 12px; color: #616060; margin-left: auto">Motion: 150ms ease-out for state, 300ms for drawers; off under reduced motion.</span>
+</div>
+</section>
+
+<section class="sec">
+<div class="sh"><div style="display: flex; flex-direction: column; gap: 10px"><span class="lbl">04</span><h2 style="font-size: 40px">Components</h2></div><p style="margin: 0; max-width: 460px; font-size: 13px; line-height: 1.6; color: #616060">Mapped onto shadcn/ui. Sidebar and Topbar are shared components, imported by every dashboard screen.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px">
+
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<span class="lbl">Buttons</span>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><a href="#" class="btn bp lg">Get started<svg class="ic" style="width: 16px; height: 16px"><use href="#i-arrow"></use></svg></a><button class="btn bp">Publish</button><button class="btn bp sm">Save</button></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><button class="btn">Preview</button><button class="btn bk">Choose plan</button><button class="btn bg">Cancel</button></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><button class="btn bd"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-trash"></use></svg>Delete</button><button class="btn ib" aria-label="Copy link"><svg class="ic"><use href="#i-copy"></use></svg></button><button class="btn ib bg" aria-label="Share"><svg class="ic"><use href="#i-share"></use></svg></button><button class="btn" disabled>Disabled</button></div>
+</div>
+
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<span class="lbl">Fields</span>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="lbl" style="color: #3d3b3b">Title</span><input class="in" value="Shop prints"></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="lbl" style="color: #3d3b3b">Username</span><span style="display: flex; height: 44px; border: 1px solid #d2ceca; border-radius: 12px; overflow: hidden; box-sizing: border-box"><span style="display: flex; align-items: center; padding: 0 12px; background: #faf9f7; font-size: 13px; color: #616060; border-right: 1px solid #e7e4e0">linkify.co/</span><input value="lunestudio" style="flex: 1; min-width: 0; border: 0; padding: 0 12px; font: 13px 'Geist Mono', monospace"></span><span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #0a6f66"><svg class="ic" style="width: 14px; height: 14px"><use href="#i-check"></use></svg>Available</span></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="lbl" style="color: #3d3b3b">URL</span><input class="in" value="http://shop" style="border-color: #dc2626; box-shadow: 0 0 0 3px #fee2e2"><span style="font-size: 12px; color: #b91c1c">Use a https:// or mailto: link</span></label>
+</div>
+
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<span class="lbl">Selection</span>
+<div class="seg" style="align-self: flex-start"><button class="on">Total</button><button>Unique</button></div>
+<div class="seg" style="align-self: flex-start"><button class="on"><svg class="ic" style="width: 15px; height: 15px"><use href="#i-phone"></use></svg>Phone</button><button><svg class="ic" style="width: 15px; height: 15px"><use href="#i-monitor"></use></svg>Desktop</button></div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px">Block visible<button class="sw on" role="switch" aria-checked="true" aria-label="Block visible"><span></span></button></div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px">Email gate<button class="sw" role="switch" aria-checked="false" aria-label="Email gate"><span></span></button></div>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 13px"><input type="checkbox" checked style="width: 18px; height: 18px; margin: 0; accent-color: #f97316; border-radius: 6px">Collapse long bio</label>
+</div>
+
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<span class="lbl">Badges &amp; progress</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="chip c-pro">Pro</span><span class="chip c-ac">Selected</span><span class="chip c-ok"><span style="width: 6px; height: 6px; border-radius: 50%; background: #0dc0af"></span>Live</span><span class="chip c-er">Error</span><span class="chip">Scheduled</span><span class="chip c-ol">Hidden</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; font-size: 12px"><span>Profile complete</span><span style="color: #616060">[4] of [6]</span></div><div style="height: 8px; border-radius: 9999px; background: #f2f0ee"><div style="width: 66%; height: 8px; border-radius: 9999px; background: #f97316"></div></div></div>
+<div style="display: flex; align-items: center"><span style="width: 32px; height: 32px; border-radius: 50%; background: #fed7aa; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font: 600 11px Inter, sans-serif">LS</span><span style="width: 32px; height: 32px; border-radius: 50%; background: #ddd6fe; border: 2px solid #fff; margin-left: -8px; display: flex; align-items: center; justify-content: center; font: 600 11px Inter, sans-serif">AK</span><span style="width: 32px; height: 32px; border-radius: 50%; background: #f2f0ee; border: 2px solid #fff; margin-left: -8px; display: flex; align-items: center; justify-content: center; font-size: 11px">+2</span><span style="font-size: 12px; color: #616060; margin-left: 10px">Collaborators</span></div>
+</div>
+
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span class="lbl" style="margin-bottom: 6px">Block row</span>
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 6px; border: 1px solid #e7e4e0; border-radius: 12px; background: #fff"><svg class="ic" style="color: #9e9e9e"><use href="#i-grip"></use></svg><span class="tile" style="width: 32px; height: 32px; border-radius: 8px"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-link"></use></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px">Shop prints</span><span style="font-size: 11px; color: #616060">lune.studio/shop</span></span><button class="sw on" role="switch" aria-checked="true" aria-label="Visible"><span></span></button></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 6px; border: 1px solid #f97316; border-radius: 12px; background: #fff7ed; box-shadow: 0 0 0 3px #ffedd5"><svg class="ic" style="color: #9e9e9e"><use href="#i-grip"></use></svg><span class="tile" style="width: 32px; height: 32px; border-radius: 8px; background: #ffedd5; color: #9a3412"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-folder"></use></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600">Portfolio</span><span style="font-size: 11px; color: #616060">Folder · 4 links · grid</span></span><button class="sw on" role="switch" aria-checked="true" aria-label="Visible"><span></span></button></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 6px; border: 1px dashed #d2ceca; border-radius: 12px; background: #faf9f7"><svg class="ic" style="color: #9e9e9e"><use href="#i-grip"></use></svg><span class="tile" style="width: 32px; height: 32px; border-radius: 8px; background: #fff"><svg class="ic" style="width: 16px; height: 16px; color: #9e9e9e"><use href="#i-link"></use></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #616060">Spring sale</span><span style="font-size: 11px; color: #616060">Starts 14 Mar</span></span><span class="chip">Scheduled</span><button class="sw" role="switch" aria-checked="false" aria-label="Visible"><span></span></button></div>
+</div>
+
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span class="lbl">Stat card</span>
+<div style="border: 1px solid #e7e4e0; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #3d3b3b"><span class="tile" style="width: 32px; height: 32px; border-radius: 8px; background: #ffedd5; color: #9a3412"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-eye"></use></svg></span>Page views</span><span class="chip c-ok">↗ [12%]</span></div>
+<div style="font: 600 40px Inter, sans-serif; letter-spacing: -0.03em">[1,284]</div>
+<svg viewBox="0 0 200 40" preserveAspectRatio="none" style="width: 100%; height: 40px" aria-hidden="true"><path d="M0 32 L20 28 L40 30 L60 22 L80 24 L100 16 L120 19 L140 12 L160 14 L180 8 L200 10" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+</div>
+
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px; background: #faf9f7">
+<span class="lbl">Menu · popover</span>
+<div style="background: #fff; border-radius: 16px; padding: 4px; box-shadow: 0 10px 28px -8px rgba(20,20,20,.18), 0 0 0 1px rgba(20,20,20,.05); display: flex; flex-direction: column; max-width: 280px">
+<span style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: 12px; font-size: 13px; background: #f4f2ef"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-link"></use></svg>Link<span style="margin-left: auto; font-size: 11px; color: #616060">L</span></span>
+<span style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: 12px; font-size: 13px"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-folder"></use></svg>Folder<span style="margin-left: auto; font-size: 11px; color: #616060">F</span></span>
+<span style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: 12px; font-size: 13px"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-mail"></use></svg>Mailing list</span>
+<span style="height: 1px; background: #efece9; margin: 4px 8px"></span>
+<span style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: 12px; font-size: 13px; color: #b91c1c"><svg class="ic" style="width: 16px; height: 16px"><use href="#i-trash"></use></svg>Delete</span>
+</div>
+</div>
+
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px; background: #faf9f7">
+<span class="lbl">Toast</span>
+<div style="background: #141414; color: #fff; border-radius: 16px; padding: 12px 12px 12px 16px; display: flex; align-items: center; gap: 12px; font-size: 13px; box-shadow: 0 10px 28px -8px rgba(20,20,20,.35)"><span style="width: 22px; height: 22px; border-radius: 50%; background: #0dc0af; color: #000; display: flex; align-items: center; justify-content: center"><svg class="ic" style="width: 13px; height: 13px; stroke-width: 2.4"><use href="#i-check"></use></svg></span><span style="flex: 1">Link copied</span><button class="btn sm" style="background: transparent; color: #fff; border-color: #3d3b3b; box-shadow: none">Undo</button></div>
+</div>
+
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px; background: #faf9f7">
+<span class="lbl">Dialog</span>
+<div role="dialog" aria-label="Delete block" style="background: #fff; border-radius: 24px; padding: 24px; box-shadow: 0 30px 60px -24px rgba(20,20,20,.4), 0 0 0 1px rgba(20,20,20,.05); display: flex; flex-direction: column; gap: 10px">
+<h3 style="font-size: 18px">Delete “Spring sale”?</h3>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #3d3b3b">The block and its click history are removed. This can't be undone.</p>
+<div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px"><button class="btn bg">Cancel</button><button class="btn bdd">Delete</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="sh"><div style="display: flex; flex-direction: column; gap: 10px"><span class="lbl">05</span><h2 style="font-size: 40px">Icons</h2></div><p style="margin: 0; max-width: 460px; font-size: 13px; line-height: 1.6; color: #616060">One stroke set: 24px grid, 1.6 stroke, round caps, rounded joins. 16 px in dense rows, 18 px default. Never emoji.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px">
+<sc-for list="{{ icons }}" as="i" hint-placeholder-count="32"><div style="height: 92px; border: 1px solid #e7e4e0; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px"><svg class="ic" style="width: 22px; height: 22px"><use href="#i-{{ i }}"></use></svg><span style="font-size: 11px; color: #616060">{{ i }}</span></div></sc-for>
+</div>
+</section>
+
+<section class="sec">
+<div class="sh"><div style="display: flex; flex-direction: column; gap: 10px"><span class="lbl">06</span><h2 style="font-size: 40px">Block types</h2></div><p style="margin: 0; max-width: 460px; font-size: 13px; line-height: 1.6; color: #616060">One registry entry each. Any block can add: email gate, schedule, style overrides, 7 animations.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px">
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px"><span class="tile" style="background: #ffedd5; color: #9a3412"><svg class="ic"><use href="#i-link"></use></svg></span><h3 style="font-size: 16px">Link</h3><span style="font-size: 13px; line-height: 1.6; color: #616060">List or highlight layout; emoji, icon or image thumbnail.</span></div>
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px"><span class="tile" style="background: #ffedd5; color: #9a3412"><svg class="ic"><use href="#i-folder"></use></svg></span><h3 style="font-size: 16px">Folder</h3><span style="font-size: 13px; line-height: 1.6; color: #616060">One level deep: collapsible, grid or carousel.</span></div>
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px"><span class="tile" style="background: #ffedd5; color: #9a3412"><svg class="ic"><use href="#i-at"></use></svg></span><h3 style="font-size: 16px">Social row</h3><span style="font-size: 13px; line-height: 1.6; color: #616060">Platform icons, reorderable, sized in the inspector.</span></div>
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px"><span class="tile" style="background: #ffedd5; color: #9a3412"><svg class="ic"><use href="#i-play"></use></svg></span><h3 style="font-size: 16px">Embed</h3><span style="font-size: 13px; line-height: 1.6; color: #616060">YouTube, Vimeo, Spotify, SoundCloud, lazy-loaded.</span></div>
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px"><span class="tile" style="background: #ffedd5; color: #9a3412"><svg class="ic"><use href="#i-text"></use></svg></span><h3 style="font-size: 16px">Rich text</h3><span style="font-size: 13px; line-height: 1.6; color: #616060">Headings, bold, italic and links; safe renderer.</span></div>
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px"><span class="tile" style="background: #ffedd5; color: #9a3412"><svg class="ic"><use href="#i-mail"></use></svg></span><h3 style="font-size: 16px">Mailing list</h3><span style="font-size: 13px; line-height: 1.6; color: #616060">Email capture into Audience with a success state.</span></div>
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px"><span class="tile" style="background: #ffedd5; color: #9a3412"><svg class="ic"><use href="#i-form"></use></svg></span><h3 style="font-size: 16px">Form</h3><span style="font-size: 13px; line-height: 1.6; color: #616060">Text, email, phone, dropdown and checkbox fields.</span></div>
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px"><span class="tile" style="background: #ffedd5; color: #9a3412"><svg class="ic"><use href="#i-dl"></use></svg></span><h3 style="font-size: 16px">File download</h3><span style="font-size: 13px; line-height: 1.6; color: #616060">PDFs, images and docs up to 25 MB, signed links.</span></div>
+</div>
+</section>
+
+<section class="sec" style="padding-bottom: 96px">
+<div class="sh"><div style="display: flex; flex-direction: column; gap: 10px"><span class="lbl">07</span><h2 style="font-size: 40px">Voice</h2></div><p style="margin: 0; max-width: 460px; font-size: 13px; line-height: 1.6; color: #616060">Calm, direct, quantified. Sentence case headings; uppercase mono for buttons and labels.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.5"><span class="chip c-ok" style="align-self: flex-start">Do</span><span>Add your first block.</span><span>3 links go live on Friday.</span><span>CONTINUE WITH EMAIL</span></div>
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.5"><span class="chip c-er" style="align-self: flex-start">Don't</span><span>Let's make magic happen!!</span><span>The most powerful link in bio ever</span><span>Emoji in product chrome</span></div>
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.5"><span class="chip" style="align-self: flex-start">Empty states</span><span>One sentence on what goes here, one primary action.</span><span style="color: #616060">“No leads yet. Add a mailing list block to start collecting emails.”</span></div>
+</div>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { icons: ['home', 'blocks', 'palette', 'settings', 'chart', 'users', 'qr', 'card', 'copy', 'ext', 'share', 'plus', 'grip', 'link', 'folder', 'at', 'play', 'text', 'mail', 'form', 'dl', 'search', 'chev', 'check', 'x', 'trash', 'cal', 'lock', 'zap', 'phone', 'monitor', 'image', 'eye', 'globe', 'spark', 'badge'] };
+  }
+}
+</script>
+</body>
+</html>

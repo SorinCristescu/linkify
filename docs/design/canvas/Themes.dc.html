@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dashboard — themes and design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;color:#141414;font-family:'Geist Mono',ui-monospace,monospace;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Inter,sans-serif;letter-spacing:-0.025em;margin:0;font-weight:600;color:#141414}
+a{color:inherit}button,select,input{font-family:inherit}
+.lbl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#616060}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:9999px;border:1px solid #d2ceca;background:#fff;color:#141414;font:500 12px 'Geist Mono',monospace;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-sizing:border-box;white-space:nowrap;box-shadow:0 1px 2px rgba(20,20,20,.05);transition:background 150ms ease-out,border-color 150ms ease-out}
+.btn:hover{background:#faf9f7;border-color:#9e9e9e}.btn:disabled{opacity:.45;cursor:not-allowed}.bp{background:#f97316;border-color:#f97316;color:#000}.bp:hover{background:#ea580c;border-color:#ea580c}
+.bk{background:#141414;border-color:#141414;color:#fff}.bk:hover{background:#3d3b3b;border-color:#3d3b3b}.bg{background:transparent;border-color:transparent;box-shadow:none}.bg:hover{background:#f2f0ee;border-color:transparent}
+.bd{color:#b91c1c;border-color:#f1c4c4}.bd:hover{background:#fef2f2;border-color:#dc2626}.bdd{background:#dc2626;border-color:#dc2626;color:#fff}.bdd:hover{background:#b91c1c;border-color:#b91c1c}
+.lg{height:52px;padding:0 26px;font-size:13px}.sm{height:36px;padding:0 14px;font-size:11px}.ib{width:44px;padding:0}.sm.ib{width:36px}
+.in{height:44px;width:100%;box-sizing:border-box;border:1px solid #d2ceca;border-radius:12px;padding:0 14px;font:13px 'Geist Mono',monospace;background:#fff;color:#141414;transition:border-color 150ms ease-out,box-shadow 150ms ease-out}
+.in:hover{border-color:#9e9e9e}.in:focus{outline:none;border-color:#f97316;box-shadow:0 0 0 3px #ffedd5}
+.card{background:#fff;border:1px solid #e7e4e0;border-radius:16px;box-shadow:0 1px 2px rgba(20,20,20,.04)}
+.seg{display:flex;padding:4px;gap:2px;background:#f2f0ee;border-radius:9999px}.seg button{flex:1;height:34px;border:0;border-radius:9999px;background:transparent;color:#616060;font:500 11px 'Geist Mono',monospace;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background 150ms ease-out}
+.seg .on{background:#fff;color:#141414;box-shadow:0 1px 3px rgba(20,20,20,.12),0 0 0 1px rgba(20,20,20,.04)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:9999px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;background:#f2f0ee;color:#3d3b3b;white-space:nowrap;box-sizing:border-box}
+.c-ac{background:#ffedd5;color:#9a3412}.c-ok{background:#e2f8f5;color:#0a6f66}.c-er{background:#fee2e2;color:#b91c1c}.c-pro{background:#f97316;color:#000}.c-ol{background:#fff;box-shadow:inset 0 0 0 1px #d2ceca}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tile{width:36px;height:36px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:none;background:#f2f0ee;color:#141414}
+.sw{width:36px;height:20px;border-radius:9999px;border:0;padding:0;position:relative;cursor:pointer;flex:none;background:#d2ceca;transition:background 150ms ease-out}.sw.on{background:#f97316}.sw span{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left 150ms ease-out}.sw.on span{left:18px}
+.phone{position:relative;width:300px;height:612px;box-sizing:border-box;padding:10px;border-radius:48px;background:#161616;box-shadow:0 30px 60px -24px rgba(20,20,20,.45);flex:none}.phone:before{content:'';position:absolute;top:18px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:9999px;background:#161616;z-index:2}.screen{height:100%;border-radius:38px;overflow:hidden;position:relative}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #005fcc;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body{background:#f4f2ef}.sel{position:relative;display:block}.sel select{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:pointer}.sel svg{position:absolute;right:12px;top:13px;pointer-events:none;color:#616060}
+input[type=range]{width:100%;accent-color:#f97316}
+</style>
+</helmet>
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; padding: 8px; box-sizing: border-box">
+<svg width="0" height="0" style="position: absolute; overflow: hidden" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+<symbol id="i-blocks" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="3" y="13" width="7" height="7" rx="2"/><path d="M14 6h7M14 9.5h4M14 15h7M14 18.5h4"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20.5 14v.01M14 20.5h.01M17 20.5h3.5V17"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6 15h4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h9"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r=".9"/><circle cx="15" cy="6" r=".9"/><circle cx="9" cy="12" r=".9"/><circle cx="15" cy="12" r=".9"/><circle cx="9" cy="18" r=".9"/><circle cx="15" cy="18" r=".9"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></symbol>
+<symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M10 9.5v5l4.5-2.5z"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3 7.5 9 6 9-6"/></symbol>
+<symbol id="i-form" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-updown" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 12.5A1.5 1.5 0 0 0 8.5 21h7a1.5 1.5 0 0 0 1.5-1.5L18 7"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+<symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+<symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.6 2.6 2.5 4.2 5 4.5"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4.5"/><path d="M10 9.5v5l4.5-2.5z"/></symbol>
+<symbol id="i-badge" viewBox="0 0 24 24"><path d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.4-1.8 1-2.8-1-2.8 2.4-1.8.9-2.9 3 .2z"/><path d="m8.5 12 2.3 2.3 4.7-4.6"/></symbol>
+</defs></svg>
+<div style="flex: 1 1 232px; max-width: 248px"><dc-import name="Sidebar" active="design" hint-size="248px,860px"></dc-import></div>
+
+<main class="card" style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; overflow: hidden">
+<dc-import name="Topbar" page="Design" hint-size="100%,64px"></dc-import>
+<div style="flex: 1; display: flex; flex-wrap: wrap">
+
+<section style="flex: 999 1 460px; min-width: 0; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap"><div style="display: flex; flex-direction: column; gap: 6px"><h1 style="font-size: 28px">Themes</h1><p style="margin: 0; font-size: 13px; color: #616060">Pick a starting point, then fine-tune on the right.</p></div><button class="btn">Save as shared theme<span class="chip c-pro" style="height: 20px; padding: 0 8px; font-size: 10px">Pro</span></button></div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.pick }}" class="btn sm {{ c.cls }}" aria-pressed="{{ c.pressed }}">{{ c.n }}<span style="opacity: .6">{{ c.count }}</span></button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 14px">
+<sc-for list="{{ themes }}" as="t" hint-placeholder-count="12">
+<button onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}" style="position: relative; padding: 6px; border-radius: 16px; border: 1px solid {{ t.border }}; box-shadow: {{ t.ring }}; background: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 6px; text-align: left; transition: border-color 150ms ease-out">
+<span style="height: 168px; border-radius: 10px; background: {{ t.bg }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 0 16px"><span style="width: 30px; height: 30px; border-radius: 50%; background: {{ t.btn }}; opacity: .9; margin-bottom: 4px"></span><span style="width: 100%; height: 14px; border-radius: {{ t.r }}; background: {{ t.btn }}"></span><span style="width: 100%; height: 14px; border-radius: {{ t.r }}; background: {{ t.btn }}"></span><span style="width: 100%; height: 14px; border-radius: {{ t.r }}; background: {{ t.btn }}"></span></span>
+<span style="display: flex; justify-content: space-between; align-items: center; padding: 4px 6px 6px"><span style="font: 600 13px Inter, sans-serif; color: #141414">{{ t.n }}</span><span style="font-size: 11px; color: #616060">{{ t.c }}</span></span>
+<sc-if value="{{ t.on }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 14px; right: 14px; width: 24px; height: 24px; border-radius: 50%; background: #f97316; color: #000; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #fff"><svg class="ic" style="width: 13px; height: 13px; stroke-width: 2.6"><use href="#i-check"></use></svg></span></sc-if>
+</button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 12px; color: #616060">Showing 12 of 60 themes.</p>
+</section>
+
+<section style="flex: 1 1 340px; max-width: 380px; border-left: 1px solid #efece9; background: #faf9f7; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: center; padding: 8px 0">
+<div style="width: 216px; height: 432px; border-radius: 38px; padding: 8px; background: #161616; box-sizing: border-box; box-shadow: 0 24px 48px -20px rgba(20,20,20,.45)">
+<div style="height: 100%; border-radius: 30px; background: {{ pBg }}; padding: 40px 14px 14px; box-sizing: border-box; display: flex; flex-direction: column; align-items: {{ align }}; gap: 7px; overflow: hidden">
+<div style="width: {{ av }}; height: {{ av }}; border-radius: 50%; background: #fff7ed; border: 3px solid #fff; flex: none"></div>
+<div style="font: 700 15px {{ font }}; color: {{ pInk }}">Lune Studio</div>
+<div style="font: 11px {{ font }}; color: {{ pInk }}; opacity: .8">Design-first ceramics</div>
+<div style="width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 8px">
+<span style="display: block; padding: 10px; border-radius: {{ rad }}; background: {{ fill }}; border: 2px solid {{ pBtn }}; color: {{ bInk }}; text-align: center; font: 500 12px {{ font }}; box-shadow: {{ shadow }}">Portfolio</span>
+<span style="display: block; padding: 10px; border-radius: {{ rad }}; background: {{ fill }}; border: 2px solid {{ pBtn }}; color: {{ bInk }}; text-align: center; font: 500 12px {{ font }}; box-shadow: {{ shadow }}">Shop prints</span>
+<span style="display: block; padding: 10px; border-radius: {{ rad }}; background: {{ fill }}; border: 2px solid {{ pBtn }}; color: {{ bInk }}; text-align: center; font: 500 12px {{ font }}; box-shadow: {{ shadow }}">Get in touch</span>
+</div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="lbl">Header</span><div class="seg"><sc-for list="{{ headers }}" as="h" hint-placeholder-count="3"><button class="{{ h.cls }}" onClick="{{ h.pick }}">{{ h.n }}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="lbl">Buttons</span><div class="seg"><sc-for list="{{ styles }}" as="b" hint-placeholder-count="3"><button class="{{ b.cls }}" onClick="{{ b.pick }}">{{ b.n }}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="lbl">Corners</span><div class="seg"><sc-for list="{{ radii }}" as="r" hint-placeholder-count="3"><button class="{{ r.cls }}" onClick="{{ r.pick }}">{{ r.n }}</button></sc-for></div></div>
+<label style="display: flex; flex-direction: column; gap: 8px"><span class="lbl">Font</span><span class="sel"><select class="in" onChange="{{ pickFont }}"><option value="Inter,sans-serif">Inter</option><option value="Georgia,serif">Serif</option><option value="'Geist Mono',monospace">Mono</option></select><svg class="ic" style="width: 16px; height: 16px"><use href="#i-chev"></use></svg></span></label>
+<label style="display: flex; flex-direction: column; gap: 8px"><span style="display: flex; justify-content: space-between"><span class="lbl">Avatar size</span><span style="font-size: 12px; color: #3d3b3b">{{ avLabel }}</span></span><input type="range" min="40" max="96" value="{{ avNum }}" onInput="{{ pickAv }}"></label>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cat: 'All', th: 0, hdr: 1, st: 0, rad: 2, font: 'Inter,sans-serif', av: 64 }; }
+  renderVals() {
+    const s = this.state;
+    const T = [
+      ['Sunset', 'Playful', 'linear-gradient(180deg,#fdba74,#fb7185 60%,#a855f7)', '#ffffff', '#1c1917'],
+      ['Paper', 'Light', '#faf7f2', '#1c1917', '#1c1917'],
+      ['Midnight', 'Bold', '#0f172a', '#f8fafc', '#f8fafc'],
+      ['Sage', 'Soft', '#dfe7d8', '#2f3e2c', '#1f2a1d'],
+      ['Gingham', 'Playful', 'repeating-linear-gradient(90deg,#fecdd3 0 10px,#fff1f2 10px 20px)', '#be123c', '#4c0519'],
+      ['Ocean', 'Bold', 'linear-gradient(180deg,#bae6fd,#2563eb)', '#ffffff', '#0c1a33'],
+      ['Mono', 'Light', '#ffffff', '#000000', '#000000'],
+      ['Lilac', 'Soft', '#ede9fe', '#5b21b6', '#2e1065'],
+      ['Checker', 'Playful', 'repeating-conic-gradient(#fde68a 0 25%,#fff7ed 0 50%) 0 0/24px 24px', '#1c1917', '#1c1917'],
+      ['Forest', 'Bold', '#14532d', '#fef3c7', '#fef3c7'],
+      ['Blush', 'Soft', '#fce7f3', '#9d174d', '#500724'],
+      ['Linen', 'Light', '#f5f0e6', '#7c2d12', '#431407']
+    ];
+    const seg = (arr, cur, key) => arr.map((n, i) => ({ n, cls: i === cur ? 'on' : '', pick: () => this.setState({ [key]: i }) }));
+    const t = T[s.th];
+    const outline = s.st === 1;
+    const light = ['#ffffff', '#f8fafc', '#fef3c7'].includes(t[3]);
+    return {
+      cats: ['All', 'Light', 'Soft', 'Bold', 'Playful'].map((n) => ({ n, cls: n === s.cat ? 'bk' : '', pressed: n === s.cat ? 'true' : 'false',
+        count: n === 'All' ? T.length : T.filter((x) => x[1] === n).length, pick: () => this.setState({ cat: n }) })),
+      themes: T.map((x, i) => ({ n: x[0], c: x[1], bg: x[2], btn: x[3], i })).filter((x) => s.cat === 'All' || x.c === s.cat)
+        .map((x) => ({ ...x, r: ['3px', '6px', '99px'][s.rad], on: x.i === s.th, pressed: x.i === s.th ? 'true' : 'false',
+          border: x.i === s.th ? '#f97316' : '#e7e4e0', ring: x.i === s.th ? '0 0 0 3px #ffedd5' : 'none', pick: () => this.setState({ th: x.i }) })),
+      headers: seg(['Classic', 'Centered', 'Hero'], s.hdr, 'hdr'),
+      styles: seg(['Fill', 'Outline', 'Shadow'], s.st, 'st'),
+      radii: seg(['Square', 'Soft', 'Pill'], s.rad, 'rad'),
+      pBg: t[2], pBtn: t[3], pInk: t[4],
+      fill: outline ? 'transparent' : t[3], bInk: outline ? t[3] : (light ? '#1c1917' : '#ffffff'),
+      shadow: s.st === 2 ? '3px 3px 0 #1c1917' : 'none',
+      rad: ['2px', '10px', '99px'][s.rad], align: s.hdr === 0 ? 'flex-start' : 'center',
+      av: Math.round((s.hdr === 2 ? s.av + 24 : s.av) * 0.7) + 'px', avNum: s.av, avLabel: s.av + 'px',
+      font: s.font, pickFont: (e) => this.setState({ font: e.target.value }),
+      pickAv: (e) => this.setState({ av: Number(e.target.value) })
+    };
+  }
+}
+</script>
+</body>
+</html>

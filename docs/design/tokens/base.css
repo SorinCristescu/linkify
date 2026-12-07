@@ -46,5 +46,5 @@ a {
 
 ::selection {
   background: var(--brand-primary);
-  color: #ffffff;
+  color: #000000; /* black on orange; white fails contrast */
 }

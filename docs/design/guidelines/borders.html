@@ -1,4 +1,4 @@
-<!-- @dsCard group="Spacing" viewport="700x170" name="Borders & corners" subtitle="Square everything; borders do the elevation" -->
+<!-- @dsCard group="Spacing" viewport="700x170" name="Borders & corners" subtitle="One corner scale; hairline first, quiet shadow second" -->
 <!doctype html>
 <html>
   <head>
@@ -7,6 +7,7 @@
     <style>
       body {
         padding: 16px;
+        background: var(--surface-shell);
       }
       .row {
         display: grid;
@@ -33,25 +34,38 @@
     <div class="row">
       <div
         class="box"
-        style="background: var(--bg-2); border: 1px solid var(--border)"
+        style="
+          background: var(--surface-card);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-xl);
+          box-shadow: var(--shadow-xs);
+        "
       >
-        <span>solid 1px #202020 · radius 0</span>
+        <span>card · xl 16 · hairline + shadow-xs</span>
       </div>
       <div
         class="box"
-        style="background: var(--bg-1); border: 1px dashed var(--border-muted)"
+        style="
+          background: var(--surface-card);
+          border-radius: var(--radius-xl);
+          box-shadow: var(--shadow-md);
+        "
       >
-        <span>dashed 1px #c5c2bd · grid lines</span>
+        <span>menu · xl 16 · shadow-md</span>
       </div>
       <div
         class="box"
-        style="background: var(--ink); border: 1px solid var(--border-on-dark)"
+        style="
+          background: var(--surface-card);
+          border: 1px solid var(--border-strong);
+          border-radius: var(--radius-lg);
+        "
       >
-        <span style="color: var(--text-muted-on-dark)">on dark · #3d3b3b</span>
+        <span>input · lg 12 · #d2ceca</span>
       </div>
     </div>
     <p class="nm-caption" style="margin: 12px 0 0">
-      No border-radius. No box-shadows. No blur. No pills.
+      sm 6 · md 8 · lg 12 · xl 16 · 2xl 24 · 3xl 32 · full for buttons. No blur.
     </p>
   </body>
 </html>
