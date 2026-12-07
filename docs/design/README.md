@@ -2,7 +2,7 @@
 
 Linkify's product UI (landing, auth, dashboard) uses the **NeuralMed design system**, copied from `ai-medical-platform/docs/NeuralMed-Design-System`. Its visual base is the Oberon look: light, technical, editorial — a precision instrument, not a playful consumer app. **v0.2** (Dec 2026) softens it: rounded geometry, hairline borders and a quiet shadow scale. The live reference is the Linkify design canvas (design system page + shared Sidebar/Topbar components).
 
-> **Scope:** this governs Linkify's own chrome. **Public Profile pages** (`linkify.co/<username>`) are styled by the creator's chosen **Theme** (60 themes, PLAN M1-13…M1-21), not by this system.
+> **Scope:** this governs Linkify's own chrome. **Public Profile pages** (`linkify.co/<username>`) are styled by the creator's chosen **Theme** (60 themes, PLAN M1-13…M1-21, picker M1-18 first), not by this system.
 
 Live canvas: https://claude.ai/artifact/GNAeR7XfLpHwo58MK7nR6K — page **Design system** (tokens, every component state, shared Sidebar/Topbar) and page **App design** (all screens; interactive ones have a Play button).
 

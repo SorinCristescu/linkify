@@ -22,11 +22,11 @@ Marketing page, white background, container 1280 with 40px gutters, sections 112
 7. **FAQ** — two columns: heading + "Reach out anytime" link; 5 `<details>` items (first open).
 8. **Final CTA** (dark band) + footer row (Customers, Pricing, Resources, Privacy, Terms).
 
-Plan: extends the existing `(public)` landing (F3).
+Plan: L-01…L-11 (one visible section per task), then M1-29 swaps the hero mock for the real renderer.
 
 ---
 
-## Onboarding — first visit to `/dashboard` · `canvas/Onboarding.dc.html` · F9
+## Onboarding — first visit to `/dashboard` · `canvas/Onboarding.dc.html` · F9b, F9c
 
 Two panes on white, 8px outer padding. Left: wordmark + "Step N of 3"; centered 500px column. Right: `rounded-2xl bg-shell` panel with a "Live preview" outline chip and the phone frame showing the profile in the chosen theme.
 
@@ -38,7 +38,7 @@ Two panes on white, 8px outer padding. Left: wordmark + "Step N of 3"; centered 
 
 ---
 
-## Block editor — `/dashboard` (Blocks) · `canvas/Editor.dc.html` · F9, M1-04…M1-12, M1-24, M2-01, M2-03
+## Block editor — `/dashboard` (Blocks) · `canvas/Editor.dc.html` · F9a, M1-05…M1-12, M1-24a, M2-01, M2-03
 
 App shell (sidebar `active="blocks"`, Topbar `page="Blocks"`), main panel split in three:
 

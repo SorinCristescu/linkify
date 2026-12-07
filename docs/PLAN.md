@@ -3,12 +3,14 @@
 Source: `PRD.md`. Vocabulary: `CONTEXT.md`. Decisions: `docs/adr/`.
 
 - **M0 Foundation** is exempt from the time box (~20h total, split into steps).
-- **Every task from M1 onward is ≤ ~50 min**, including its tests. If a task runs over, split it — don't stretch it.
-- Total: ~90 tasks ≈ 95h planned, 120–140h realistic.
+- **Every task from L-01 onward is ≤ ~50 min**, including its tests. If a task runs over, split it along a visible line — don't stretch it.
+- **Every task ends with something visible added or changed** in the browser. Logic-only work (server actions, SQL, endpoints, pure functions) is merged into the first task that makes it visible. Exceptions: F11 (deploy), E2E smoke tasks, M5-09 (API contract test).
+- Reusable components are built **on first use** (`docs/design/components.md` 🔨 → ✅ in the same task).
+- Total: ~100 tasks ≈ 100h planned, 125–145h realistic.
 
 ## Definition of done (every task)
 
-1. Acceptance criteria below pass, checked manually in the browser.
+1. Acceptance criteria below pass, checked manually in the browser — the task's visible change is shown (screenshot of `pnpm dev` while Playwright can't run locally on macOS 13).
 2. **Logic checks (Vitest)** for any non-trivial logic named in the task (marked 🧪).
 3. **RLS assertions** added to `tests/rls/` for any task that adds a table or policy (marked 🔒): owner can, other Account can't, Collaborator can (if applicable), Visitor path is service-role only.
 4. `pnpm lint && pnpm typecheck && pnpm test` green.
@@ -25,6 +27,7 @@ Source: `PRD.md`. Vocabulary: `CONTEXT.md`. Decisions: `docs/adr/`.
 | A5  | Public REST API requests mint a short-lived **Supabase-signed JWT** (`sub` = Account's `clerk_id`) so RLS still applies (keeps ADR-0001). | API keys can't carry a Clerk session.                                       |
 | A6  | Themes are **code constants** (`src/themes/`); only Pro "shared themes" get a DB table (M4).                                              | `profiles.theme_id text` already implies code-defined themes.               |
 | A7  | Supabase runs in the **cloud only** (`linkify-dev` + `linkify-prod`), no local Docker stack. Free-tier projects pause after 7 days idle.  | No Docker dependency; RLS tests stay isolated via rolled-back transactions. |
+| A8  | Trial is **14 days**; prices Starter **$5/mo**, Pro **$12/mo**, annual = 10× monthly ("2 months free"), all in `src/lib/pricing.ts`.      | PRD §3 prices; landing copy needs a concrete trial; Billing inherits these. |
 
 ## Schema deltas vs PRD §5
 
@@ -38,14 +41,17 @@ Source: `PRD.md`. Vocabulary: `CONTEXT.md`. Decisions: `docs/adr/`.
 ## Directory conventions
 
 ```
+src/app/(public)/page.tsx, _sections/  # landing; one file per home section
 src/app/(auth)/sign-in, sign-up
 src/app/dashboard/...                 # Clerk-protected
 src/app/[username]/page.tsx       # public Profile
 src/app/api/{e,leads,gate,download,webhooks}/...
 src/app/q/[code]/route.ts         # QR redirect
-src/middleware.ts                 # Clerk + Skip-to-Link + custom domains
+src/proxy.ts                      # Clerk + Skip-to-Link + custom domains (Next 16: middleware → proxy)
 src/lib/supabase/{server,browser,service}.ts
-src/blocks/registry.ts, src/blocks/<type>/{schema,Editor,Renderer,index}.ts(x)
+src/components/ui/                # product-wide primitives (Badge, IconTile, Segmented, PhoneFrame, Wordmark…)
+src/components/marketing/         # marketing-only pieces (NavBar, SectionHeader, FeatureCard, PricingCard, FaqItem, DarkBand, Footer…)
+src/blocks/registry.ts, editor-registry.ts, src/blocks/<type>/{index.ts,renderer.tsx,editor.tsx}
 src/themes/
 supabase/migrations/*.sql
 tests/rls/  tests/unit/  tests/e2e/
@@ -106,19 +112,89 @@ One module per Block type (planning Q4): each type declares its config schema, e
 **Depends:** F8.1 · **Files:** `src/blocks/registry.ts`, `src/blocks/block-renderer.tsx`, `src/blocks/block-list.tsx`, `tests/unit/block-list.test.tsx`
 `registry` maps type → definition (`getBlock(type)`); `<BlockRenderer>` dispatches by type; `<BlockList blocks>` parses rows, keeps active ones sorted by `position`, renders each, and skips invalid rows (logged in dev, silent in prod). Server-component safe (no client-only code) so the editor preview and the public page share it.
 **Done when:** `renderToString` tests with two stub types prove dispatch, ordering, `is_active` filtering and that an invalid row is skipped without breaking the list.
-**Out:** real Block types, folders/children (M2-03), schedules (M1-24).
+**Out:** real Block types, folders/children (M2-03), schedules (M1-24a/b).
 
 #### F8.3 · Stub `link` Block end to end (~45 min) 🧪
 
 **Depends:** F8.2 · **Files:** `src/blocks/link/{index.ts,editor.tsx,renderer.tsx}`, `src/blocks/registry.ts`, `src/blocks/editor-registry.ts`, `tests/unit/link-block.test.tsx`
 Minimal `link` type: `url`/`title` from the **columns** (shared fields never live in `config`; `config` schemas use `z.looseObject`), https only for now, renderer = full-width pill link (`rel="noopener"`, opens in new tab), editor = title + URL inputs calling `onChange`. Registered in the registry — the pattern every later Block type copies.
 **Done when:** a fixture `blocks` row of type `link` renders through `<BlockList>` as an `<a href>`; an `http://`/`javascript:` URL is rejected by `parseBlock`; the editor's `onChange` emits the new config (unit test).
-**Out:** thumbnails, `mailto:`, layouts, styles, animations (M1-08…M1-12); the left-panel editor UI (M1-06).
+**Out:** thumbnails, `mailto:`, layouts, styles, animations (M1-08…M1-12); the left-panel editor UI (M1-06a).
 
-### F9 · Dashboard shell + onboarding (~3h)
+## L — Landing page (11 tasks, after F8, before F9)
 
-Sidebar (Workspace / Grow / Extras / Account groups — only link built routes), 3-column editor layout (left panel / device-frame preview / right inspector), current-Profile context (cookie). First-run onboarding: pick username (reserved-word list — must include every top-level route: `dashboard`, `api`, `q`, `sign-in`, `sign-up`, `sso-callback`, `customers`, `pricing`, `resources`), timezone auto-detected; inserts `profiles` through RLS; the owner `profile_members` row is created by the F6 trigger.
-**Done when:** a new user is forced through onboarding once, then sees the empty 3-column editor.
+The home page `/` from `docs/design/screens.md` › Landing and `canvas/Landing.dc.html`, built one visible section at a time. Nav follows the design: anchor links (Features / Compare / Pricing / FAQ, `/#…` from other pages); `/customers`, `/resources`, `/privacy`, `/terms` are footer-only placeholders; `/pricing` reuses `<PricingSection>`. The hero phone shows a static `<ProfileMock>` (Sunset) until M1-29 swaps in the real renderer.
+
+### L-01 · Site chrome: wordmark + floating pill nav
+
+**Files:** `components/ui/wordmark.tsx`, `components/marketing/nav-bar.tsx` (replaces `components/site/*`), `(public)/layout.tsx`
+**Done when:** the floating pill nav (wordmark · 4 anchor links · ghost "Log in" · primary "Get started"; signed-in → "Dashboard") shows on every public page; the mobile Sheet menu is restyled to match.
+
+### L-02 · Hero copy + claim field 🧪
+
+**Files:** `components/ui/badge.tsx`, `components/marketing/claim-field.tsx`, `lib/username.ts`, `(public)/_sections/hero.tsx`, `tests/unit/username.test.ts`
+**Done when:** accent chip, 84px h1, lede, claim field and three teal proof items render; "Claim your link →" goes to `/sign-up?username=<value>`; `isValidUsername` (3–30, `a-z 0-9 _ -`) is unit-tested and an invalid value shows the inline error instead of navigating.
+**Out:** availability check (F9b, behind sign-in).
+
+### L-03 · Hero visual: phone frame + floating cards
+
+**Files:** `components/ui/{phone-frame,icon-tile}.tsx`, `components/marketing/profile-mock.tsx`
+**Done when:** the shell `rounded-3xl` panel shows the phone frame (300×612) with the Sunset sample profile and the two floating cards (New lead, weekly stats); hero stacks below ~768px.
+
+### L-04 · Features section
+
+**Files:** `components/marketing/{section-header,feature-card}.tsx`, `_sections/features.tsx`
+**Done when:** "More than a link in bio." + lede and 4 feature cards (icon tiles) render in a 4-up grid that wraps.
+
+### L-05 · Live editor band
+
+**Files:** `components/marketing/dark-band.tsx`, Button `dark` variant, `_sections/editor-band.tsx`
+**Done when:** dark band with chip, h2, "Open the editor" (→ sign-up) and the mini editor mock (block rows, phone with `<ProfileMock>`, inspector rows, "Saved" success badge).
+
+### L-06 · Compare section
+
+**Files:** `components/marketing/comparison-table.tsx`, `_sections/compare.tsx`
+**Done when:** table vs "a typical link-in-bio tool" with the tinted Linkify column, teal checks, muted minus, "Limited"/Pro chips; scrolls horizontally on mobile.
+
+### L-07 · Pricing section + `/pricing` 🧪
+
+**Files:** `lib/pricing.ts`, `components/ui/segmented.tsx`, `components/marketing/pricing-card.tsx`, `_sections/pricing.tsx`, `(public)/pricing/page.tsx`, `tests/unit/pricing.test.ts`
+**Done when:** Monthly / "Annual · 2 months free" toggle switches $5/$12 ↔ $50/$120 per year (A8, unit-tested); Pro card highlighted; buttons → `/sign-up`; `/pricing` renders the same section.
+
+### L-08 · FAQ section
+
+**Files:** `components/marketing/faq-item.tsx`, `_sections/faq.tsx`
+**Done when:** two columns (heading + "Reach out anytime") and 5 `<details>` items, first open, +/− button flips.
+
+### L-09 · Final CTA + footer
+
+**Files:** `components/marketing/footer.tsx`, `_sections/final-cta.tsx`, `(public)/{privacy,terms}/page.tsx`
+**Done when:** dark "Claim your link." band and footer row (wordmark + Customers, Pricing, Resources, Privacy, Terms) on every public page; Privacy/Terms are placeholders.
+
+### L-10 · Mobile + polish
+
+**Done when:** every section stacks cleanly at 390px; anchor targets aren't hidden under the nav (`scroll-margin-top`); page `<title>`/description/OG set; transitions off under `prefers-reduced-motion`; `/` still prerenders.
+
+### L-11 · E2E smoke — Landing
+
+**Done when:** Playwright: type a username in the claim field → sign-up URL carries it; each nav anchor scrolls to its section. Runs in CI first (F11) — Chromium can't install locally on macOS 13.
+
+---
+
+## M0 — Foundation (continued)
+
+### F9a · App shell: Sidebar + Topbar
+
+**Files:** `components/app/{sidebar,topbar}.tsx`, `dashboard/layout.tsx`
+**Done when:** `/dashboard` shows the shell from `screens.md` (sidebar groups — only link built routes —, profile switcher card, trial card; topbar breadcrumb, URL pill, "View live") around an empty main panel; current-Profile context (cookie).
+
+### F9b · Onboarding step 1 — claim your link
+
+**Done when:** a new user is sent to onboarding once; 52px prefix input with live availability + reserved-word check (reserved list must include every top-level route: `dashboard`, `api`, `q`, `sign-in`, `sign-up`, `sso-callback`, `customers`, `pricing`, `resources`, `privacy`, `terms`); timezone auto-detected; a `?username=` from the landing claim field (carried through sign-up) prefills it; Continue inserts `profiles` through RLS (owner `profile_members` row via the F6 trigger).
+
+### F9c · Onboarding steps 2–3 + live preview
+
+**Done when:** step 2 option cards (import cards are UI only — M5) and step 3 theme tiles (the 8 onboarding looks) with the phone preview updating live; "Open my editor" lands on the empty 3-column editor.
 
 ### F10 · Public page skeleton (~1.5h)
 
@@ -132,11 +208,11 @@ Vercel project, `linkify-prod` Supabase project, Clerk webhook `/api/webhooks/cl
 
 ---
 
-## M1 — MVP (28 tasks)
+## M1 — MVP (30 tasks)
 
 ### M1-01 · Profile settings form
 
-**Depends:** F9 · **Files:** `dashboard/settings/profile`, `actions/profile.ts`
+**Depends:** F9c · **Files:** `dashboard/settings/profile`, `actions/profile.ts`
 **Done when:** display name, bio, username (unique + reserved check), timezone save and show in preview.
 **Out:** avatar (M1-02).
 
@@ -151,29 +227,34 @@ Vercel project, `linkify-prod` Supabase project, Clerk webhook `/api/webhooks/cl
 **Depends:** M1-02 · **Files:** `components/public/ProfileHeader.tsx`
 **Done when:** avatar, name, bio, verified badge render identically in preview and on `/[username]`; "collapse long bio" truncates with expand.
 
-### M1-04 · Block CRUD server actions 🧪
-
-**Depends:** F8.2 · **Files:** `actions/blocks.ts`
-**Done when:** create / update / delete / toggle `is_active` validate config through the registry and call `revalidateTag(profile:<id>)`; invalid config returns field errors.
-
 ### M1-05 · Editor state + live preview wiring
 
-**Depends:** M1-04 · **Files:** `dashboard/blocks/EditorProvider.tsx`
-**Done when:** edits update the center preview instantly (client state) and autosave debounced (~800ms) with a saved/saving indicator.
+**Depends:** F9c · **Files:** `dashboard/blocks/EditorProvider.tsx`
+**Done when:** the editor's center phone renders the Profile's blocks through `<BlockList mode="editor">` from client state; a "Saved / Saving…" badge in the Topbar.
 
-### M1-06 · Left panel block list + add menu
+### M1-06a · Left panel lists blocks 🧪
 
-**Depends:** M1-05
-**Done when:** list shows blocks; "Add block" menu is generated from the registry; selecting a block opens its `Editor`; active toggle works.
+**Depends:** M1-05 · **Files:** `actions/blocks.ts` (read), left panel
+**Done when:** block rows (icon tile, title, meta) list the Profile's blocks; selecting one shows the selected state and opens its `Editor` from `editor-registry.ts`.
+
+### M1-06b · Add block from the menu 🧪
+
+**Depends:** M1-06a
+**Done when:** "Add block" menu generated from the registry; picking a type runs the create action (config validated by `parseBlock`, `revalidateTag(profile:<id>)`) and the block appears in the list and preview; editing fields autosaves debounced (~800ms); invalid config shows field errors.
+
+### M1-06c · Toggle visibility + delete 🧪
+
+**Depends:** M1-06b
+**Done when:** row switch toggles `is_active` (hidden row style, block leaves the preview); inspector delete removes it after confirm; both actions unit-tested for validation and revalidation.
 
 ### M1-07 · Drag-to-reorder
 
-**Depends:** M1-06 · **Files:** dnd-kit integration
+**Depends:** M1-06b · **Files:** dnd-kit integration
 **Done when:** dragging reorders preview immediately and persists `position`; reload keeps order.
 
 ### M1-08 · Link block (URL + emoji/icon thumbnail) 🧪
 
-**Depends:** M1-06, F8.3 (extends the stub `link` type) · **Files:** `blocks/link/*`
+**Depends:** M1-06b, F8.3 (extends the stub `link` type) · **Files:** `blocks/link/*`
 **Done when:** accepts `https://` and `mailto:` only (schema test); title; thumbnail none / emoji / built-in icon (lucide subset); opens in new tab with `rel="noopener"`.
 
 ### M1-09 · Link block image thumbnail
@@ -196,35 +277,35 @@ Vercel project, `linkify-prod` Supabase project, Clerk webhook `/api/webhooks/cl
 **Depends:** M1-08
 **Done when:** pulse, shake, bounce, wobble, glow, jiggle, swing selectable per block; disabled under `prefers-reduced-motion`.
 
-### M1-13 · Theme token model 🧪
+### M1-13 · Theme model + the 12 drawn themes 🧪
 
-**Depends:** F10 · **Files:** `src/themes/types.ts`, `applyTheme.ts`
-**Done when:** `Theme` type (bg, text, fonts, button fill/outline/shadow/radius); `resolveTheme(themeId, theme_settings)` merges overrides (unit test); applied as CSS vars on the page root; fonts via `next/font` from a fixed set.
-
-### M1-14 · Themes batch 1 — Light (8) + Soft (5)
-
-**Depends:** M1-13
-**Done when:** 13 themes defined with category + thumbnail swatch.
-
-### M1-15 · Themes batch 2 — Bold (9) + 6 more
-
-**Depends:** M1-13
-**Done when:** 15 themes defined.
-
-### M1-16 · Themes batch 3 — Playful (gradients/patterns, ~15)
-
-**Depends:** M1-13
-**Done when:** gingham, checkerboard, etc. as pure CSS backgrounds; 15 themes.
-
-### M1-17 · Themes batch 4 (~17, to reach 60)
-
-**Depends:** M1-13
-**Done when:** catalogue totals 60. (Names for unnamed themes — see Needs spec.)
+**Depends:** F10 · **Files:** `src/themes/types.ts`, `src/themes/catalogue.ts`, `applyTheme.ts`
+**Done when:** `Theme` type per `public-page.md` (background, buttonColor, ink, derived buttonInk, buttonStyle, corners, header, font); `resolveTheme(themeId, theme_settings)` merges overrides (unit test, incl. buttonInk 4.5:1); the 12 drawn themes defined; `/[username]` visibly renders in its Profile's theme via CSS vars; fonts via `next/font` from a fixed set.
 
 ### M1-18 · Theme picker (`dashboard/design`)
 
-**Depends:** M1-14
-**Done when:** category-filtered grid; clicking applies to preview, saves `theme_id`.
+**Depends:** M1-13
+**Done when:** category-filtered tile grid shows the catalogue; clicking applies to the preview and saves `theme_id`.
+
+### M1-14 · Themes batch 1 — Light + Soft (to 25 total)
+
+**Depends:** M1-18
+**Done when:** the new themes appear in the picker with correct category and tile preview.
+
+### M1-15 · Themes batch 2 — Bold (to 37)
+
+**Depends:** M1-18
+**Done when:** new themes visible in the picker.
+
+### M1-16 · Themes batch 3 — Playful (to 50)
+
+**Depends:** M1-18
+**Done when:** gingham, checkerboard, etc. as pure CSS backgrounds, visible in the picker.
+
+### M1-17 · Themes batch 4 (to 60)
+
+**Depends:** M1-18
+**Done when:** the picker shows "60 themes". (Names for unnamed themes — see Needs spec.)
 
 ### M1-19 · Inspector: header layout, background, text color
 
@@ -243,22 +324,22 @@ Vercel project, `linkify-prod` Supabase project, Clerk webhook `/api/webhooks/cl
 
 ### M1-22 · Social row block
 
-**Depends:** M1-06 · **Files:** `blocks/social_row/*`
+**Depends:** M1-06b · **Files:** `blocks/social_row/*`
 **Done when:** pick platforms (simple-icons), enter handles/URLs, reorder; icon size from inspector.
 
-### M1-23 · Schedule visibility logic 🧪
+### M1-24a · Block Schedule editor + preview badge 🧪
 
-**Depends:** — · **Files:** `lib/schedule.ts`
-**Done when:** `isVisible(schedule, now, tz)` covers start-only, end-only, window, recurring weekdays, DST boundary — all unit-tested.
+**Depends:** M1-06b · **Files:** `lib/schedule.ts`, schedule inspector group
+**Done when:** schedule editor (start/end, recurring weekdays) in block settings; preview shows a "Scheduled" badge on blocks outside their window; `isVisible(schedule, now, tz)` covers start-only, end-only, window, recurring weekdays, DST boundary — all unit-tested.
 
-### M1-24 · Block Schedule UI + server filtering
+### M1-24b · Public page hides scheduled-out blocks
 
-**Depends:** M1-23, M1-06
-**Done when:** schedule editor in block settings; public page filters server-side (hidden URLs absent from HTML); preview shows hidden blocks with a "Scheduled" badge.
+**Depends:** M1-24a, F10
+**Done when:** `/[username]` filters server-side via `isVisible` (hidden URLs absent from the HTML); a block scheduled to end in the past disappears from the public page.
 
 ### M1-25 · Skip-to-Link 🧪
 
-**Depends:** M1-23 · **Files:** `middleware.ts`, `lib/redirect.ts`
+**Depends:** M1-24a · **Files:** `proxy.ts`, `lib/redirect.ts`
 **Done when:** settings UI for URL + window; middleware returns 307 while active (cached lookup); `isRedirectActive` unit-tested; `/dashboard` never redirected.
 
 ### M1-26 · Public page metadata & polish
@@ -268,8 +349,13 @@ Vercel project, `linkify-prod` Supabase project, Clerk webhook `/api/webhooks/cl
 
 ### M1-27 · Dashboard Home
 
-**Depends:** F9
+**Depends:** F9a
 **Done when:** shows public URL with copy button, open-in-new-tab, and links to Design / Blocks.
+
+### M1-29 · Landing hero shows the real renderer
+
+**Depends:** M1-03, M1-13
+**Done when:** the landing hero and editor band render `<ProfileMock>`'s sample through the real profile header + `<BlockList>` in the Sunset theme; `profile-mock.tsx` deleted; `/` still prerenders.
 
 ### M1-28 · E2E smoke — MVP
 
@@ -277,7 +363,7 @@ Vercel project, `linkify-prod` Supabase project, Clerk webhook `/api/webhooks/cl
 
 ---
 
-## M2 — Special Blocks (21 tasks)
+## M2 — Special Blocks (20 tasks)
 
 ### M2-01 · Tabs CRUD + editor tab switcher 🔒
 
@@ -319,19 +405,14 @@ Vercel project, `linkify-prod` Supabase project, Clerk webhook `/api/webhooks/cl
 **Depends:** M2-08
 **Done when:** JSON rendered to React nodes without `dangerouslySetInnerHTML`; links get `rel="noopener nofollow"`; `javascript:` URLs dropped (test).
 
-### M2-10 · Lead ingest endpoint 🧪
+### M2-11 · Mailing list block + lead endpoint 🧪
 
-**Files:** `api/leads/route.ts`
-**Done when:** service-role insert into `audience_leads`; Zod validation; honeypot field; Postgres-based rate limit (A4); rejects block IDs not on that Profile.
-
-### M2-11 · Mailing list block
-
-**Depends:** M2-10
-**Done when:** editor (headline, button text, success message); renderer submits to `/api/leads`; success state shown.
+**Files:** `api/leads/route.ts`, `blocks/mailing_list/*`
+**Done when:** editor (headline, button text, success message); renderer submits to `/api/leads` and shows the success state; endpoint does a service-role insert into `audience_leads` with Zod validation, honeypot, Postgres rate limit (A4) and rejects block IDs not on that Profile (unit-tested).
 
 ### M2-12 · Audience page
 
-**Depends:** M2-10
+**Depends:** M2-11
 **Done when:** `dashboard/audience` lists Leads (RLS), filter by block, CSV export.
 
 ### M2-13 · Form block — field builder
@@ -340,12 +421,12 @@ Vercel project, `linkify-prod` Supabase project, Clerk webhook `/api/webhooks/cl
 
 ### M2-14 · Form block — renderer + validation 🧪
 
-**Depends:** M2-13, M2-10
+**Depends:** M2-13, M2-11
 **Done when:** `buildFormSchema(fields)` (shared client/server, unit-tested) validates; submission lands in `form_data`.
 
 ### M2-15 · Email gate add-on
 
-**Depends:** M2-10, M2-04
+**Depends:** M2-11, M2-04
 **Done when:** gate flag on links/Folders; Visitor enters email → Lead captured → `/api/gate` returns URL / children (A3); unlock remembered in `localStorage`.
 
 ### M2-16 · File storage + upload 🔒
@@ -376,26 +457,17 @@ Vercel project, `linkify-prod` Supabase project, Clerk webhook `/api/webhooks/cl
 
 ---
 
-## M3 — Analytics, Pixels, QR & SEO (17 tasks)
+## M3 — Analytics, Pixels, QR & SEO (15 tasks)
 
-### M3-01 · Event ingest endpoint 🧪
+### M3-01 · Track page views + "Views today" on Home 🧪
 
-**Files:** `api/e/route.ts`, `lib/visitorHash.ts`
-**Done when:** accepts `page_view | block_click | social_click`; `visitorHash = sha256(ip+ua+profileId+date+secret)` (unit-tested, rotates daily); country from `x-vercel-ip-country`; referrer normalized to host; rate-limited.
+**Depends:** M1-27 · **Files:** `api/e/route.ts`, `lib/visitorHash.ts`, beacon
+**Done when:** visiting `/[username]` increments a "Views today" counter on Dashboard Home; endpoint accepts `page_view | block_click | social_click`; `visitorHash = sha256(ip+ua+profileId+date+secret)` (unit-tested, rotates daily); country from `x-vercel-ip-country`; referrer normalized to host; rate-limited; beacons use `navigator.sendBeacon` and never fire from the editor preview.
 
-### M3-02 · Client beacons
+### M3-04 · Analytics page — filters + KPI tiles 🔒🧪
 
 **Depends:** M3-01
-**Done when:** page view on load and clicks via `navigator.sendBeacon` — navigation never delayed; preview iframe/editor never sends events.
-
-### M3-03 · Analytics SQL functions 🔒🧪
-
-**Done when:** `analytics_timeseries(profile, from, to, unique bool)` and `analytics_breakdown(...)` as `security invoker` (RLS applies); tested against seeded events.
-
-### M3-04 · Analytics page — filters + KPI tiles
-
-**Depends:** M3-03
-**Done when:** presets (Last Week, Last Month, This Year, All Time) + custom range + Unique/Total toggle drive KPI tiles for views, block clicks, social clicks.
+**Done when:** presets (7D / 30D / Year / All) + custom range + Unique/Total drive KPI stat cards for views, block clicks, social clicks; numbers come from `analytics_timeseries` / `analytics_breakdown` (`security invoker`, RLS applies, tested against seeded events).
 
 ### M3-05 · Time-series chart
 
@@ -433,7 +505,7 @@ Vercel project, `linkify-prod` Supabase project, Clerk webhook `/api/webhooks/cl
 ### M3-13 · QR redirect + scan logging 🧪
 
 **Files:** `app/q/[code]/route.ts`
-**Done when:** 302 to destination; logs `qr_scan` with device type (`parseDevice(ua)` tested) and country.
+**Done when:** 302 to destination; logs `qr_scan` with device type (`parseDevice(ua)` tested) and country; the QR list shows the scan count going up after a scan.
 
 ### M3-14 · QR styling + download
 
@@ -510,20 +582,16 @@ Vercel project, `linkify-prod` Supabase project, Clerk webhook `/api/webhooks/cl
 
 ---
 
-## M5 — Public API & Instagram (9 tasks)
+## M5 — Public API & Instagram (7 tasks)
 
 ### M5-01 · API key management 🧪🔒
 
 **Done when:** generate key (shown once), store `sha256` in `key_hash`, label, revoke; hashing tested.
 
-### M5-02 · API auth layer
+### M5-02 · API auth + read endpoints
 
 **Depends:** M5-01
-**Done when:** `Authorization: Bearer` → key lookup → mint short-lived Supabase JWT for the Account (A5) → RLS client; updates `last_used_at`; rate-limited; 401 on bad key.
-
-### M5-03 · REST — profiles & blocks read
-
-**Done when:** `GET /api/v1/profiles`, `GET /api/v1/profiles/:id/blocks`.
+**Done when:** a "Test key" button on the keys page calls `GET /api/v1/profiles` and shows the JSON; `Authorization: Bearer` → key lookup → short-lived Supabase JWT (A5) → RLS client; `GET /api/v1/profiles/:id/blocks`; updates `last_used_at`; rate-limited; 401 on bad key.
 
 ### M5-04 · REST — blocks write + OpenAPI doc
 
@@ -533,17 +601,14 @@ Vercel project, `linkify-prod` Supabase project, Clerk webhook `/api/webhooks/cl
 
 **Done when:** Meta app configured; connect flow stores encrypted long-lived token in `instagram_connections`.
 
-### M5-06 · Instagram webhook
+### M5-06 · Instagram webhook → link blocks 🧪
 
-**Done when:** verify-token handshake + payload signature check; new-media events enqueued/handled.
-
-### M5-07 · Caption link extraction → blocks 🧪
-
-**Done when:** `extractLinks(caption)` tested; creates link blocks in a chosen Tab/Folder; dedupe by media ID.
+**Depends:** M5-05
+**Done when:** a Meta test event creates link blocks visible in the editor (chosen Tab/Folder); verify-token handshake + payload signature check; `extractLinks(caption)` tested; dedupe by media ID.
 
 ### M5-08 · Token refresh schedule
 
-**Done when:** Vercel Schedule refreshes tokens nearing expiry; failures surface in settings.
+**Done when:** Vercel Schedule refreshes tokens nearing expiry; settings show "Token refreshed · expires in N days" or the failure.
 
 ### M5-09 · API contract test
 
@@ -553,7 +618,8 @@ Vercel project, `linkify-prod` Supabase project, Clerk webhook `/api/webhooks/cl
 
 ## Needs spec (not planned — requirements missing)
 
-- **Billing / Stripe** — checkout, plan changes, webhooks → `plan_tier`; trial rules.
+- **Billing / Stripe** — checkout, plan changes, webhooks → `plan_tier`; what happens when the Trial ends (prices and trial length: A8).
+- **Privacy / Terms copy** — legal text for the placeholder pages (L-09).
 - **Mockups, Print** — sidebar names only.
 - **Referrals / affiliate dashboard** — `affiliate_code` column exists, no flows or payout rules.
 - **Short Links** — no table or behaviour defined (overlap with QR `short_code`?).

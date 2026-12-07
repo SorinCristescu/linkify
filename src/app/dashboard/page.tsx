@@ -2,7 +2,7 @@ import { UserButton } from "@clerk/nextjs";
 import { Suspense } from "react";
 import { supabaseServer } from "@/lib/supabase/server";
 
-// Placeholder until the dashboard shell lands in F9.
+// Placeholder until the dashboard shell lands in F9a.
 export default function DashboardHome() {
   return (
     <main className="flex flex-1 flex-col items-center justify-center gap-4 p-8">

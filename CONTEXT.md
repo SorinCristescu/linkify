@@ -8,9 +8,17 @@ A block-based link-in-bio platform: creators build a public landing page from Bl
 The billing and identity owner, one per Clerk user; holds the plan tier.
 _Avoid_: User, customer, tenant
 
+**Trial**:
+The free 14-day period a new Account gets before choosing the Starter or Pro plan.
+_Avoid_: Free tier, free plan, demo
+
 **Profile**:
 One public landing page with its own username, theme, and Blocks; owned by exactly one Account.
 _Avoid_: Page, site, bio
+
+**Username**:
+A Profile's unique public handle, forming its address `linkify.co/<username>`; 3–30 characters of lowercase letters, digits, `_` or `-`, and never a reserved route name.
+_Avoid_: Handle, slug, link name
 
 **Block**:
 One unit of content on a Profile (link, folder, embed, rich text, form, etc.), identified by its Block Type.
