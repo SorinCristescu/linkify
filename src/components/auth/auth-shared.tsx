@@ -12,7 +12,7 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 
-const DEFAULT_REDIRECT = "/admin";
+const DEFAULT_REDIRECT = "/dashboard";
 
 /** Only same-origin paths are honoured, so `?redirect_url=` can't become an open redirect. */
 export function safeRedirect(raw: string | null): string {
@@ -27,7 +27,7 @@ export function safeRedirect(raw: string | null): string {
   return DEFAULT_REDIRECT;
 }
 
-/** Where to go once auth completes: the protected page that sent us here, else /admin. */
+/** Where to go once auth completes: the protected page that sent us here, else /dashboard. */
 export function useRedirectTarget() {
   const params = useSearchParams();
   return () => safeRedirect(params.get("redirect_url"));

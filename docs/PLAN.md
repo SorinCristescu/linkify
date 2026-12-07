@@ -39,7 +39,7 @@ Source: `PRD.md`. Vocabulary: `CONTEXT.md`. Decisions: `docs/adr/`.
 
 ```
 src/app/(auth)/sign-in, sign-up
-src/app/admin/...                 # Clerk-protected
+src/app/dashboard/...                 # Clerk-protected
 src/app/[username]/page.tsx       # public Profile
 src/app/api/{e,leads,gate,download,webhooks}/...
 src/app/q/[code]/route.ts         # QR redirect
@@ -67,13 +67,13 @@ Two cloud projects: `linkify-dev` (development + tests) and `linkify-prod`. `sup
 
 ### F3 · Clerk auth + custom auth pages (~3h)
 
-Install Clerk; `proxy.ts` runs `clerkMiddleware()` only; `/admin` protected by `auth.protect()` in `admin/layout.tsx` (Clerk deprecated path matchers). Custom shadcn sign-in / sign-up pages on Clerk v7 hooks (passwordless: email → 6-digit code, or Google OAuth via `/sso-callback`); `redirect_url` honoured same-origin only. Supabase third-party auth for Clerk configured in the cloud dashboard.
-**Done when:** unauthenticated `/admin` → sign-in; signed-in user lands on `/admin`.
+Install Clerk; `proxy.ts` runs `clerkMiddleware()` only; `/dashboard` protected by `auth.protect()` in `dashboard/layout.tsx` (Clerk deprecated path matchers). Custom shadcn sign-in / sign-up pages on Clerk v7 hooks (passwordless: email → 6-digit code, or Google OAuth via `/sso-callback`); `redirect_url` honoured same-origin only. Supabase third-party auth for Clerk configured in the cloud dashboard.
+**Done when:** unauthenticated `/dashboard` → sign-in; signed-in user lands on `/dashboard`.
 
-### F4 · Account provisioning webhook (~1.5h) 🧪
+### F4 · Account provisioning — self-healing (~1h)
 
-`/api/webhooks/clerk` verifies the svix signature; `user.created` → upsert `accounts`; `user.deleted` → delete. Idempotent.
-**Done when:** signing up creates exactly one `accounts` row, even if the webhook is replayed.
+`ensureAccount(clerkId)` (`src/lib/accounts.ts`, service-role client) runs in `dashboard/layout.tsx` after `auth.protect()`: looks up `accounts` by `clerk_id`, and if missing reads the email from Clerk and upserts on the unique `clerk_id` (idempotent, race-safe). No webhook or tunnel needed locally (same self-heal pattern as NeuralMed). The Clerk webhook moves to F11.
+**Done when:** first visit to `/dashboard` after sign-up creates exactly one `accounts` row; reloading never creates a second.
 
 ### F5 · Supabase clients (~1h)
 
@@ -95,19 +95,19 @@ Vitest + direct `pg` connection to the `linkify-dev` project (`DATABASE_URL`); h
 `defineBlock({ type, configSchema, Editor, Renderer })`, `registry.ts`, `<BlockRenderer>` dispatcher, `parseBlock()` validating `config` with Zod. Stub `link` type to prove the pipeline.
 **Done when:** unknown type / invalid config is rejected by `parseBlock` (unit test); stub renders.
 
-### F9 · Admin shell + onboarding (~3h)
+### F9 · Dashboard shell + onboarding (~3h)
 
-Sidebar (Workspace / Grow / Extras / Account groups — only link built routes), 3-column editor layout (left panel / device-frame preview / right inspector), current-Profile context (cookie). First-run onboarding: pick username (reserved-word list — must include every top-level route: `admin`, `api`, `q`, `sign-in`, `sign-up`, `sso-callback`, `customers`, `pricing`, `resources`), timezone auto-detected; inserts `profiles` + owner `profile_members` row in one RPC.
+Sidebar (Workspace / Grow / Extras / Account groups — only link built routes), 3-column editor layout (left panel / device-frame preview / right inspector), current-Profile context (cookie). First-run onboarding: pick username (reserved-word list — must include every top-level route: `dashboard`, `api`, `q`, `sign-in`, `sign-up`, `sso-callback`, `customers`, `pricing`, `resources`), timezone auto-detected; inserts `profiles` + owner `profile_members` row in one RPC.
 **Done when:** a new user is forced through onboarding once, then sees the empty 3-column editor.
 
 ### F10 · Public page skeleton (~1.5h)
 
 `/[username]` fetches Profile + active Blocks via service role, cached with `tag: profile:<id>` and `revalidate: 60`; `notFound()` for unknown/reserved names; renders via `<BlockRenderer>`.
-**Done when:** `/yourname` renders the stub block; `/admin` is not captured by the route.
+**Done when:** `/yourname` renders the stub block; `/dashboard` is not captured by the route.
 
 ### F11 · Deploy + CI (~2h)
 
-Vercel project, `linkify-prod` Supabase project, Clerk prod instance, env vars, migrations applied to prod. GitHub Action: lint, typecheck, unit + RLS tests (RLS tests connect to `linkify-dev` via a `DATABASE_URL` repo secret — never prod).
+Vercel project, `linkify-prod` Supabase project, Clerk webhook `/api/webhooks/clerk` (svix-verified; `user.created` → same upsert as `ensureAccount`, `user.deleted` → delete Account, cascading its Profiles), Clerk prod instance, env vars, migrations applied to prod. GitHub Action: lint, typecheck, unit + RLS tests (RLS tests connect to `linkify-dev` via a `DATABASE_URL` repo secret — never prod).
 **Done when:** production URL serves sign-up → onboarding → public page; CI green on push.
 
 ---
@@ -116,7 +116,7 @@ Vercel project, `linkify-prod` Supabase project, Clerk prod instance, env vars, 
 
 ### M1-01 · Profile settings form
 
-**Depends:** F9 · **Files:** `admin/settings/profile`, `actions/profile.ts`
+**Depends:** F9 · **Files:** `dashboard/settings/profile`, `actions/profile.ts`
 **Done when:** display name, bio, username (unique + reserved check), timezone save and show in preview.
 **Out:** avatar (M1-02).
 
@@ -138,7 +138,7 @@ Vercel project, `linkify-prod` Supabase project, Clerk prod instance, env vars, 
 
 ### M1-05 · Editor state + live preview wiring
 
-**Depends:** M1-04 · **Files:** `admin/blocks/EditorProvider.tsx`
+**Depends:** M1-04 · **Files:** `dashboard/blocks/EditorProvider.tsx`
 **Done when:** edits update the center preview instantly (client state) and autosave debounced (~800ms) with a saved/saving indicator.
 
 ### M1-06 · Left panel block list + add menu
@@ -201,7 +201,7 @@ Vercel project, `linkify-prod` Supabase project, Clerk prod instance, env vars, 
 **Depends:** M1-13
 **Done when:** catalogue totals 60. (Names for unnamed themes — see Needs spec.)
 
-### M1-18 · Theme picker (`admin/design`)
+### M1-18 · Theme picker (`dashboard/design`)
 
 **Depends:** M1-14
 **Done when:** category-filtered grid; clicking applies to preview, saves `theme_id`.
@@ -239,14 +239,14 @@ Vercel project, `linkify-prod` Supabase project, Clerk prod instance, env vars, 
 ### M1-25 · Skip-to-Link 🧪
 
 **Depends:** M1-23 · **Files:** `middleware.ts`, `lib/redirect.ts`
-**Done when:** settings UI for URL + window; middleware returns 307 while active (cached lookup); `isRedirectActive` unit-tested; `/admin` never redirected.
+**Done when:** settings UI for URL + window; middleware returns 307 while active (cached lookup); `isRedirectActive` unit-tested; `/dashboard` never redirected.
 
 ### M1-26 · Public page metadata & polish
 
 **Depends:** M1-03
 **Done when:** `<title>`, description, default OG image (avatar); good mobile layout; branded 404.
 
-### M1-27 · Admin Home
+### M1-27 · Dashboard Home
 
 **Depends:** F9
 **Done when:** shows public URL with copy button, open-in-new-tab, and links to Design / Blocks.
@@ -312,7 +312,7 @@ Vercel project, `linkify-prod` Supabase project, Clerk prod instance, env vars, 
 ### M2-12 · Audience page
 
 **Depends:** M2-10
-**Done when:** `admin/audience` lists Leads (RLS), filter by block, CSV export.
+**Done when:** `dashboard/audience` lists Leads (RLS), filter by block, CSV export.
 
 ### M2-13 · Form block — field builder
 
@@ -346,7 +346,7 @@ Vercel project, `linkify-prod` Supabase project, Clerk prod instance, env vars, 
 **Depends:** M2-18
 **Done when:** contact fields in settings (`profiles.contact`); `/[username]/vcard` returns a valid `.vcf` (escaping unit-tested); button in share drawer.
 
-### M2-20 · ⌘K quick search (admin)
+### M2-20 · ⌘K quick search (dashboard)
 
 **Done when:** shadcn `Command` palette jumps to nav routes and to a block by title.
 
@@ -396,7 +396,7 @@ Vercel project, `linkify-prod` Supabase project, Clerk prod instance, env vars, 
 
 ### M3-09 · Meta Pixel + GA4 injection 🧪
 
-**Done when:** settings inputs validate ID formats (tested); scripts injected via `next/script` on public page only, never in admin.
+**Done when:** settings inputs validate ID formats (tested); scripts injected via `next/script` on public page only, never in the dashboard.
 
 ### M3-10 · Pinterest verification + custom footer logo
 
@@ -408,7 +408,7 @@ Vercel project, `linkify-prod` Supabase project, Clerk prod instance, env vars, 
 
 ### M3-12 · QR codes CRUD
 
-**Done when:** `admin/qr` list/create/edit; destination = Profile, a Link block, or custom URL; unique `short_code`; editing destination keeps the code.
+**Done when:** `dashboard/qr` list/create/edit; destination = Profile, a Link block, or custom URL; unique `short_code`; editing destination keeps the code.
 
 ### M3-13 · QR redirect + scan logging 🧪
 

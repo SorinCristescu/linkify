@@ -1,6 +1,6 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
 
-// Only makes the Clerk session available; route protection lives in layouts (see app/admin/layout.tsx).
+// Only makes the Clerk session available; route protection lives in layouts (see app/dashboard/layout.tsx).
 export default clerkMiddleware();
 
 export const config = {

@@ -1,8 +1,8 @@
-import { Show } from "@clerk/nextjs";
+import { Show, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { Suspense } from "react";
 import { MobileNav } from "@/components/site/mobile-nav";
-import { NAV_LINKS } from "@/components/site/nav-links";
+import { DASHBOARD_LINK, NAV_LINKS } from "@/components/site/nav-links";
 import { Button } from "@/components/ui/button";
 
 export function SiteHeader() {
@@ -17,34 +17,41 @@ export function SiteHeader() {
           <ul className="flex items-center gap-1">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <Button
-                  variant="ghost"
-                  nativeButton={false}
-                  render={<Link href={link.href} />}
-                >
-                  {link.label}
-                </Button>
+                <NavLink {...link} />
               </li>
             ))}
+            {/* Auth state is request data: stream it so the rest stays static. */}
+            <Suspense>
+              <Show when="signed-in">
+                <li>
+                  <NavLink {...DASHBOARD_LINK} />
+                </li>
+              </Show>
+            </Suspense>
           </ul>
         </nav>
 
         <div className="col-start-3 flex items-center justify-end gap-2">
-          {/* Auth state is request data: stream it, falling back to the signed-out buttons. */}
           <Suspense fallback={<SignedOutActions />}>
             <Show when="signed-out">
               <SignedOutActions />
             </Show>
             <Show when="signed-in">
-              <Button nativeButton={false} render={<Link href="/admin" />}>
-                Dashboard
-              </Button>
+              <UserButton />
             </Show>
           </Suspense>
           <MobileNav />
         </div>
       </div>
     </header>
+  );
+}
+
+function NavLink({ href, label }: { href: string; label: string }) {
+  return (
+    <Button variant="ghost" nativeButton={false} render={<Link href={href} />}>
+      {label}
+    </Button>
   );
 }
 

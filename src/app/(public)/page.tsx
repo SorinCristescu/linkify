@@ -18,7 +18,7 @@ export default function Home() {
           </Button>
         </Show>
         <Show when="signed-in">
-          <Button nativeButton={false} render={<Link href="/admin" />}>
+          <Button nativeButton={false} render={<Link href="/dashboard" />}>
             Go to dashboard
           </Button>
         </Show>
