@@ -110,8 +110,8 @@ One module per Block type (planning Q4): each type declares its config schema, e
 
 #### F8.3 · Stub `link` Block end to end (~45 min) 🧪
 
-**Depends:** F8.2 · **Files:** `src/blocks/link/{schema.ts,editor.tsx,renderer.tsx,index.ts}`, `src/blocks/registry.ts`, `tests/unit/link-block.test.tsx`
-Minimal `link` type: config `{ url }` (https only for now), renderer = full-width pill link (`rel="noopener"`, opens in new tab), editor = title + URL inputs calling `onChange`. Registered in the registry — the pattern every later Block type copies.
+**Depends:** F8.2 · **Files:** `src/blocks/link/{index.ts,editor.tsx,renderer.tsx}`, `src/blocks/registry.ts`, `src/blocks/editor-registry.ts`, `tests/unit/link-block.test.tsx`
+Minimal `link` type: `url`/`title` from the **columns** (shared fields never live in `config`; `config` schemas use `z.looseObject`), https only for now, renderer = full-width pill link (`rel="noopener"`, opens in new tab), editor = title + URL inputs calling `onChange`. Registered in the registry — the pattern every later Block type copies.
 **Done when:** a fixture `blocks` row of type `link` renders through `<BlockList>` as an `<a href>`; an `http://`/`javascript:` URL is rejected by `parseBlock`; the editor's `onChange` emits the new config (unit test).
 **Out:** thumbnails, `mailto:`, layouts, styles, animations (M1-08…M1-12); the left-panel editor UI (M1-06).
 
