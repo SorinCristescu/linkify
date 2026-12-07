@@ -24,6 +24,7 @@ Source: `PRD.md`. Vocabulary: `CONTEXT.md`. Decisions: `docs/adr/`.
 | A4 | Rate limiting is done in Postgres (count recent rows per visitor hash), not Redis. | No extra service; upgrade to a KV store if abuse appears. |
 | A5 | Public REST API requests mint a short-lived **Supabase-signed JWT** (`sub` = Account's `clerk_id`) so RLS still applies (keeps ADR-0001). | API keys can't carry a Clerk session. |
 | A6 | Themes are **code constants** (`src/themes/`); only Pro "shared themes" get a DB table (M4). | `profiles.theme_id text` already implies code-defined themes. |
+| A7 | Supabase runs in the **cloud only** (`linkify-dev` + `linkify-prod`), no local Docker stack. Free-tier projects pause after 7 days idle. | No Docker dependency; RLS tests stay isolated via rolled-back transactions. |
 
 ## Schema deltas vs PRD §5
 
@@ -58,9 +59,9 @@ tests/rls/  tests/unit/  tests/e2e/
 Next.js (App Router, TS strict, `src/`), Tailwind, shadcn/ui init, Framer Motion, ESLint + Prettier, Vitest, Playwright, `git init`, `.env.example`.
 **Done when:** `pnpm dev` serves a page; `pnpm lint typecheck test` run green on an empty suite.
 
-### F2 · Local Supabase + schema (~2h)
-`supabase init/start`; migration `0001_init.sql` = PRD tables + schema deltas above; `pnpm db:types` generates `src/lib/supabase/types.ts`.
-**Done when:** `supabase db reset` applies cleanly; types compile.
+### F2 · Cloud Supabase + schema (~2h)
+Two cloud projects: `linkify-dev` (development + tests) and `linkify-prod`. `supabase init` + `supabase link` to dev; migration `0001_init.sql` = PRD tables + schema deltas above, applied with `supabase db push`; `pnpm db:types` runs `supabase gen types --project-id <dev>` into `src/lib/supabase/types.ts`. No Docker required.
+**Done when:** `supabase db push` applies cleanly to dev; types compile.
 
 ### F3 · Clerk auth (~1.5h)
 Install Clerk, sign-in/up pages, middleware protecting `/admin/*`. Configure Supabase third-party auth for Clerk (local `config.toml` + cloud dashboard).
@@ -79,7 +80,7 @@ Install Clerk, sign-in/up pages, middleware protecting `/admin/*`. Configure Sup
 **Done when:** F7 suite passes.
 
 ### F7 · RLS test harness (~3h) 🔒
-Vitest + direct `pg` connection to local Supabase; helper `asUser(sub, fn)` runs `set local role authenticated; set local request.jwt.claims = …` in a transaction. Seed: Account A, Account B, Collaborator C on A's Profile.
+Vitest + direct `pg` connection to the `linkify-dev` project (`DATABASE_URL`); helper `asUser(sub, fn)` runs `set local role authenticated; set local request.jwt.claims = …` inside a transaction that is **always rolled back**, so tests never leave data in the shared dev DB. Fixtures (Account A, Account B, Collaborator C on A's Profile) are inserted inside that same transaction.
 **Done when:** isolation assertions for every F2 table pass; CI can run it.
 
 ### F8 · Block registry (~2h) 🧪
@@ -95,7 +96,7 @@ Sidebar (Workspace / Grow / Extras / Account groups — only link built routes),
 **Done when:** `/yourname` renders the stub block; `/admin` is not captured by the route.
 
 ### F11 · Deploy + CI (~2h)
-Vercel project, Supabase cloud project, Clerk prod instance, env vars, migrations applied. GitHub Action: lint, typecheck, unit + RLS tests (`supabase start` in CI).
+Vercel project, `linkify-prod` Supabase project, Clerk prod instance, env vars, migrations applied to prod. GitHub Action: lint, typecheck, unit + RLS tests (RLS tests connect to `linkify-dev` via a `DATABASE_URL` repo secret — never prod).
 **Done when:** production URL serves sign-up → onboarding → public page; CI green on push.
 
 ---

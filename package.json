@@ -10,7 +10,9 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "db:types": "supabase gen types typescript --project-id xunbwatqsqasjatamuae --schema public > src/lib/supabase/types.ts && prettier --write src/lib/supabase/types.ts",
+    "db:push": "supabase db push --remote"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
