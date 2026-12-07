@@ -82,7 +82,7 @@ Install Clerk; `proxy.ts` runs `clerkMiddleware()` only; `/dashboard` protected 
 
 ### F6 · RLS policies (~2.5h) 🔒
 
-`is_profile_member(profile_id, min_role)` SQL helper (security definer, stable). Policies on every table per ADR-0001/0002: members read/write Profile-scoped rows; owners only for delete-Profile and membership changes; `accounts`/`api_keys` own-row; `analytics_events`/`audience_leads` select-only for members; **no `anon` policies**.
+`private.is_profile_member(profile_id, min_role)` / `private.current_account_id()` helpers (security definer, in non-exposed `private` schema); trigger auto-creates the owner membership; column-level update grants on `profiles` (no `account_id`, `is_verified`, `custom_domain`); no user updates on `accounts` (plan_tier). Policies on every table per ADR-0001/0002: members read/write Profile-scoped rows; owners only for delete-Profile and membership changes; `accounts`/`api_keys` own-row; `analytics_events`/`audience_leads` select-only for members; **no `anon` policies**.
 **Done when:** F7 suite passes.
 
 ### F7 · RLS test harness (~3h) 🔒
@@ -97,7 +97,7 @@ Vitest + direct `pg` connection to the `linkify-dev` project (`DATABASE_URL`); h
 
 ### F9 · Dashboard shell + onboarding (~3h)
 
-Sidebar (Workspace / Grow / Extras / Account groups — only link built routes), 3-column editor layout (left panel / device-frame preview / right inspector), current-Profile context (cookie). First-run onboarding: pick username (reserved-word list — must include every top-level route: `dashboard`, `api`, `q`, `sign-in`, `sign-up`, `sso-callback`, `customers`, `pricing`, `resources`), timezone auto-detected; inserts `profiles` + owner `profile_members` row in one RPC.
+Sidebar (Workspace / Grow / Extras / Account groups — only link built routes), 3-column editor layout (left panel / device-frame preview / right inspector), current-Profile context (cookie). First-run onboarding: pick username (reserved-word list — must include every top-level route: `dashboard`, `api`, `q`, `sign-in`, `sign-up`, `sso-callback`, `customers`, `pricing`, `resources`), timezone auto-detected; inserts `profiles` through RLS; the owner `profile_members` row is created by the F6 trigger.
 **Done when:** a new user is forced through onboarding once, then sees the empty 3-column editor.
 
 ### F10 · Public page skeleton (~1.5h)
