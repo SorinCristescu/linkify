@@ -6,7 +6,7 @@ Source: `PRD.md`. Vocabulary: `CONTEXT.md`. Decisions: `docs/adr/`.
 - **Every task from L-01 onward is ≤ ~50 min**, including its tests. If a task runs over, split it along a visible line — don't stretch it.
 - **Every task ends with something visible added or changed** in the browser. Logic-only work (server actions, SQL, endpoints, pure functions) is merged into the first task that makes it visible. Exceptions: F11 (deploy), E2E smoke tasks, M5-09 (API contract test).
 - Reusable components are built **on first use** (`docs/design/components.md` 🔨 → ✅ in the same task).
-- Total: ~100 tasks ≈ 100h planned, 125–145h realistic.
+- Total: ~105 tasks ≈ 103h planned, 128–148h realistic.
 
 ## Definition of done (every task)
 
@@ -121,7 +121,7 @@ Minimal `link` type: `url`/`title` from the **columns** (shared fields never liv
 **Done when:** a fixture `blocks` row of type `link` renders through `<BlockList>` as an `<a href>`; an `http://`/`javascript:` URL is rejected by `parseBlock`; the editor's `onChange` emits the new config (unit test).
 **Out:** thumbnails, `mailto:`, layouts, styles, animations (M1-08…M1-12); the left-panel editor UI (M1-06a).
 
-## L — Landing page (11 tasks, after F8, before F9)
+## L — Landing page (15 tasks, after F8, before F9)
 
 The home page `/` from `docs/design/screens.md` › Landing and `canvas/Landing.dc.html`, built one visible section at a time. Nav follows the design: anchor links (Features / Compare / Pricing / FAQ, `/#…` from other pages); `/customers`, `/resources`, `/privacy`, `/terms` are footer-only placeholders; `/pricing` reuses `<PricingSection>`. The hero phone shows a static `<ProfileMock>` (Sunset) until M1-29 swaps in the real renderer.
 
@@ -140,6 +140,30 @@ The home page `/` from `docs/design/screens.md` › Landing and `canvas/Landing.
 
 **Files:** `components/ui/{phone-frame,icon-tile}.tsx`, `components/marketing/profile-mock.tsx`
 **Done when:** the shell `rounded-3xl` panel shows the phone frame (300×612) with the Sunset sample profile and the two floating cards (New lead, weekly stats); hero stacks below ~768px.
+
+### Audit fixes (L-03a…L-03d)
+
+From the Impeccable audit of `/` after L-03 (16/20, report: `.impeccable/audit/2026-12-07T15-26-21Z__src-app-public-page-tsx.md`). Each task names the findings it closes; re-run `/impeccable audit` after L-03d.
+
+### L-03a · Keyboard focus + claim error announcement (audit P1 ×2)
+
+**Files:** `src/app/globals.css`, `components/marketing/claim-field.tsx`
+**Done when:** pressing Tab shows a solid 2px `#005fcc` outline with 2px offset on every link and control (design spec; WCAG 1.4.11 — the default `ring/50` outline was ~2.3:1); the claim-field error lives in an always-rendered `aria-live="polite"` container, so a screen reader announces it on an invalid submit (WCAG 4.1.3; checked in the accessibility tree / VoiceOver).
+
+### L-03b · Page metadata (audit P2)
+
+**Files:** `src/app/layout.tsx`, `(public)/page.tsx`
+**Done when:** the browser tab reads "Linkify — One link for everything you make" (title template `%s · Linkify` for other pages); description matches the hero lede; OG/Twitter title, description and a default image are set, visible in a share-card debugger. Moves the metadata line out of L-10.
+
+### L-03c · Wordmark tap target + dark-surface tokens (audit P3 ×2)
+
+**Files:** `components/marketing/nav-bar.tsx`, `src/app/globals.css`, `_sections/hero.tsx`
+**Done when:** the wordmark link's hit area is ≥ 44px tall (its focus outline shows the larger area; layout unchanged); `--ink-strong` (`#141414`) and `--ink-on-dark-muted` (`#c5c2bd`) tokens replace the hard-coded hexes in the hero stats card, ready for L-05/L-09 and toasts — the card looks identical.
+
+### L-03d · Clerk cost on marketing pages (audit P3)
+
+**Files:** `src/app/layout.tsx`, `(public)/layout.tsx`, `components/marketing/nav-bar.tsx`
+**Done when:** Network panel numbers for `/` (JS transferred, requests) are recorded before and after; Clerk loads only where needed (e.g. `ClerkProvider` scoped so the marketing nav's auth slot doesn't pull the full client on first paint, or deferred until idle) with signed-in state still shown; if no change is worth it, the measured numbers and the decision are written into this task. `/` still prerenders.
 
 ### L-04 · Features section
 
@@ -173,7 +197,7 @@ The home page `/` from `docs/design/screens.md` › Landing and `canvas/Landing.
 
 ### L-10 · Mobile + polish
 
-**Done when:** every section stacks cleanly at 390px; anchor targets aren't hidden under the nav (`scroll-margin-top`); page `<title>`/description/OG set; transitions off under `prefers-reduced-motion`; `/` still prerenders.
+**Done when:** every section stacks cleanly at 390px; anchor targets aren't hidden under the nav (`scroll-margin-top`); transitions off under `prefers-reduced-motion`; `/` still prerenders.
 
 ### L-11 · E2E smoke — Landing
 
