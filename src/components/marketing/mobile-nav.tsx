@@ -3,7 +3,7 @@
 import { Show } from "@clerk/nextjs";
 import { MenuIcon } from "lucide-react";
 import Link from "next/link";
-import { DASHBOARD_LINK, NAV_LINKS } from "@/components/site/nav-links";
+import { NAV_LINKS } from "@/components/marketing/nav-links";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -12,6 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { Wordmark } from "@/components/ui/wordmark";
 
 export function MobileNav() {
   return (
@@ -19,22 +20,21 @@ export function MobileNav() {
       <SheetTrigger
         render={
           <Button variant="ghost" size="icon" className="md:hidden">
-            <MenuIcon />
+            <MenuIcon strokeWidth={1.6} />
             <span className="sr-only">Open menu</span>
           </Button>
         }
       />
       <SheetContent side="right" className="w-72">
-        <SheetTitle className="px-4 pt-4">Linkify</SheetTitle>
-        <nav aria-label="Mobile" className="flex flex-col gap-1 px-2">
+        <SheetTitle className="px-5 pt-5">
+          <Wordmark />
+        </SheetTitle>
+        <nav aria-label="Mobile" className="flex flex-col gap-1 px-3">
           {NAV_LINKS.map((link) => (
             <MobileLink key={link.href} {...link} />
           ))}
-          <Show when="signed-in">
-            <MobileLink {...DASHBOARD_LINK} />
-          </Show>
           <Show when="signed-out">
-            <MobileLink href="/sign-in" label="Login" />
+            <MobileLink href="/sign-in" label="Log in" />
           </Show>
         </nav>
       </SheetContent>
@@ -49,7 +49,7 @@ function MobileLink({ href, label }: { href: string; label: string }) {
       render={
         <Link
           href={href}
-          className="hover:bg-muted rounded-lg px-3 py-2 text-base"
+          className="hover:bg-secondary flex h-11 items-center rounded-lg px-3 text-xs tracking-[0.05em] uppercase transition-colors duration-150 ease-out"
         />
       }
     >
