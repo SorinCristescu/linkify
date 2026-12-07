@@ -49,3 +49,6 @@ next-env.d.ts
 
 # local session memory
 /.remember/
+
+# IDE
+.idea/

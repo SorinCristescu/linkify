@@ -90,10 +90,30 @@ Install Clerk; `proxy.ts` runs `clerkMiddleware()` only; `/dashboard` protected 
 Vitest + direct `pg` connection to the `linkify-dev` project (`DATABASE_URL`); helper `asUser(sub, fn)` runs `set local role authenticated; set local request.jwt.claims = …` inside a transaction that is **always rolled back**, so tests never leave data in the shared dev DB. Fixtures (Account A, Account B, Collaborator C on A's Profile) are inserted inside that same transaction.
 **Done when:** isolation assertions for every F2 table pass; CI can run it.
 
-### F8 · Block registry (~2h) 🧪
+### F8 · Block registry (~2h 15m, split into 3 tasks) 🧪
 
-`defineBlock({ type, configSchema, Editor, Renderer })`, `registry.ts`, `<BlockRenderer>` dispatcher, `parseBlock()` validating `config` with Zod. Stub `link` type to prove the pipeline.
-**Done when:** unknown type / invalid config is rejected by `parseBlock` (unit test); stub renders.
+One module per Block type (planning Q4): each type declares its config schema, editor and renderer once, and the same renderer serves the live preview and the public page. Split so each step leaves something runnable and tested.
+
+#### F8.1 · Block contract + `parseBlock()` (~45 min) 🧪
+
+**Depends:** F2 · **Files:** `src/blocks/types.ts`, `src/blocks/define.ts`, `src/blocks/parse.ts`, `tests/unit/parse-block.test.ts`
+`BLOCK_TYPES` constant matching the DB `blocks.type` check (8 names); `BlockRow` from the generated Supabase types; `defineBlock({ type, label, configSchema, defaultConfig, Editor, Renderer })` with `Editor` props `{ value, onChange }` typed from the Zod schema; `parseBlock(row)` returning `{ ok: true, block }` or `{ ok: false, reason }` — never throws.
+**Done when:** unit tests cover a valid row, an unknown `type`, invalid `config`, and `BLOCK_TYPES` equals the DB check list; `pnpm test` green.
+**Out:** registry lookup, rendering, any real Block type.
+
+#### F8.2 · Registry + `<BlockRenderer>` / `<BlockList>` (~45 min) 🧪
+
+**Depends:** F8.1 · **Files:** `src/blocks/registry.ts`, `src/blocks/block-renderer.tsx`, `src/blocks/block-list.tsx`, `tests/unit/block-list.test.tsx`
+`registry` maps type → definition (`getBlock(type)`); `<BlockRenderer>` dispatches by type; `<BlockList blocks>` parses rows, keeps active ones sorted by `position`, renders each, and skips invalid rows (logged in dev, silent in prod). Server-component safe (no client-only code) so the editor preview and the public page share it.
+**Done when:** `renderToString` tests with two stub types prove dispatch, ordering, `is_active` filtering and that an invalid row is skipped without breaking the list.
+**Out:** real Block types, folders/children (M2-03), schedules (M1-24).
+
+#### F8.3 · Stub `link` Block end to end (~45 min) 🧪
+
+**Depends:** F8.2 · **Files:** `src/blocks/link/{schema.ts,editor.tsx,renderer.tsx,index.ts}`, `src/blocks/registry.ts`, `tests/unit/link-block.test.tsx`
+Minimal `link` type: config `{ url }` (https only for now), renderer = full-width pill link (`rel="noopener"`, opens in new tab), editor = title + URL inputs calling `onChange`. Registered in the registry — the pattern every later Block type copies.
+**Done when:** a fixture `blocks` row of type `link` renders through `<BlockList>` as an `<a href>`; an `http://`/`javascript:` URL is rejected by `parseBlock`; the editor's `onChange` emits the new config (unit test).
+**Out:** thumbnails, `mailto:`, layouts, styles, animations (M1-08…M1-12); the left-panel editor UI (M1-06).
 
 ### F9 · Dashboard shell + onboarding (~3h)
 
@@ -102,8 +122,8 @@ Sidebar (Workspace / Grow / Extras / Account groups — only link built routes),
 
 ### F10 · Public page skeleton (~1.5h)
 
-`/[username]` fetches Profile + active Blocks via service role, cached with `tag: profile:<id>` and `revalidate: 60`; `notFound()` for unknown/reserved names; renders via `<BlockRenderer>`.
-**Done when:** `/yourname` renders the stub block; `/dashboard` is not captured by the route.
+`/[username]` fetches Profile + active Blocks via service role, cached with `tag: profile:<id>` and `revalidate: 60`; `notFound()` for unknown/reserved names; renders via `<BlockList>` (F8.2).
+**Depends:** F8.3 · **Done when:** `/yourname` renders the stub `link` block; `/dashboard` is not captured by the route.
 
 ### F11 · Deploy + CI (~2h)
 
@@ -133,7 +153,7 @@ Vercel project, `linkify-prod` Supabase project, Clerk webhook `/api/webhooks/cl
 
 ### M1-04 · Block CRUD server actions 🧪
 
-**Depends:** F8 · **Files:** `actions/blocks.ts`
+**Depends:** F8.2 · **Files:** `actions/blocks.ts`
 **Done when:** create / update / delete / toggle `is_active` validate config through the registry and call `revalidateTag(profile:<id>)`; invalid config returns field errors.
 
 ### M1-05 · Editor state + live preview wiring
@@ -153,7 +173,7 @@ Vercel project, `linkify-prod` Supabase project, Clerk webhook `/api/webhooks/cl
 
 ### M1-08 · Link block (URL + emoji/icon thumbnail) 🧪
 
-**Depends:** M1-06 · **Files:** `blocks/link/*`
+**Depends:** M1-06, F8.3 (extends the stub `link` type) · **Files:** `blocks/link/*`
 **Done when:** accepts `https://` and `mailto:` only (schema test); title; thumbnail none / emoji / built-in icon (lucide subset); opens in new tab with `rel="noopener"`.
 
 ### M1-09 · Link block image thumbnail
