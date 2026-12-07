@@ -77,7 +77,7 @@ Install Clerk; `proxy.ts` runs `clerkMiddleware()` only; `/dashboard` protected 
 
 ### F5 · Supabase clients (~1h)
 
-`server.ts` (Clerk token via `accessToken` option), `browser.ts`, `service.ts` (service role, `import 'server-only'`).
+`server.ts` → `await supabaseServer()` (fetches the Clerk token up front and sends it as a header — the `accessToken` option eagerly hits Realtime and breaks Cache Components prerendering), `browser.ts` → `useSupabase()` (`accessToken` from the Clerk session), `service.ts` (secret key, `server-only`). Requires the Clerk Supabase integration to be **activated** so session tokens carry `role: authenticated`. The `accounts: read own` policy lands here to prove the path.
 **Done when:** a server component reads the current Account through RLS.
 
 ### F6 · RLS policies (~2.5h) 🔒

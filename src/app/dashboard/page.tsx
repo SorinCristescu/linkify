@@ -1,6 +1,6 @@
 import { UserButton } from "@clerk/nextjs";
-import { currentUser } from "@clerk/nextjs/server";
 import { Suspense } from "react";
+import { supabaseServer } from "@/lib/supabase/server";
 
 // Placeholder until the dashboard shell lands in F9.
 export default function DashboardHome() {
@@ -8,13 +8,24 @@ export default function DashboardHome() {
     <main className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
       <Suspense>
         <UserButton />
-        <SignedInAs />
+        <AccountSummary />
       </Suspense>
     </main>
   );
 }
 
-async function SignedInAs() {
-  const user = await currentUser();
-  return <p>Signed in as {user?.primaryEmailAddress?.emailAddress}</p>;
+// Read through RLS with the caller's Clerk token — only their own row is visible.
+async function AccountSummary() {
+  const db = await supabaseServer();
+  const { data, error } = await db
+    .from("accounts")
+    .select("email, plan_tier")
+    .maybeSingle();
+  if (error) return <p className="text-destructive">{error.message}</p>;
+  if (!data) return <p>No account visible.</p>;
+  return (
+    <p>
+      Signed in as {data.email} · plan: {data.plan_tier}
+    </p>
+  );
 }
