@@ -31,6 +31,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
+  --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
@@ -78,6 +79,7 @@
   --secondary-foreground: #202020;
   --muted: #f2f0ee;
   --muted-foreground: #616060; /* text-muted */
+  --ink-soft: #3d3b3b; /* marketing body copy, nav links */
   --accent: #f2f0ee; /* hover on white */
   --accent-foreground: #202020;
   --destructive: #dc2626; /* danger: red, distinct from the orange accent */

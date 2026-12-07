@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { MobileNav } from "@/components/marketing/mobile-nav";
 import { NAV_LINKS } from "@/components/marketing/nav-links";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Wordmark } from "@/components/ui/wordmark";
 
 /** Floating pill nav (docs/design/components.md › Marketing pieces › Nav bar). */
@@ -21,7 +21,7 @@ export function NavBar() {
               <li key={href}>
                 <Link
                   href={href}
-                  className="hover:bg-secondary rounded-full px-3 py-2 text-xs tracking-[0.05em] text-[#3d3b3b] uppercase transition-colors duration-150 ease-out"
+                  className="hover:bg-secondary text-ink-soft rounded-full px-3 py-2 text-xs tracking-[0.05em] uppercase transition-colors duration-150 ease-out"
                 >
                   {label}
                 </Link>
@@ -37,9 +37,9 @@ export function NavBar() {
               <SignedOutActions />
             </Show>
             <Show when="signed-in">
-              <Button nativeButton={false} render={<Link href="/dashboard" />}>
+              <Link href="/dashboard" className={buttonVariants()}>
                 Dashboard
-              </Button>
+              </Link>
               <UserButton />
             </Show>
           </Suspense>
@@ -53,17 +53,18 @@ export function NavBar() {
 function SignedOutActions() {
   return (
     <>
-      <Button
-        variant="ghost"
-        className="hidden md:inline-flex"
-        nativeButton={false}
-        render={<Link href="/sign-in" />}
+      <Link
+        href="/sign-in"
+        className={buttonVariants({
+          variant: "ghost",
+          className: "max-md:hidden",
+        })}
       >
         Log in
-      </Button>
-      <Button nativeButton={false} render={<Link href="/sign-up" />}>
+      </Link>
+      <Link href="/sign-up" className={buttonVariants()}>
         Get started
-      </Button>
+      </Link>
     </>
   );
 }

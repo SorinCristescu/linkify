@@ -70,7 +70,7 @@ Feature/selected variant: `bg-primary-soft text-orange-800`.
 
 Availability helper under it: check icon 14px + `text-xs text-success-text` ("Available"), or the error style. Onboarding uses a 52px tall variant with a 28px teal check circle at the right end.
 
-### Claim field (marketing) 🔨
+### Claim field (marketing) ✅ `marketing/claim-field.tsx`
 
 One pill holding prefix, input and button: `flex items-center gap-1.5 rounded-full border border-input bg-background p-1.5 pl-5 shadow-[0_1px_2px_rgb(20_20_20/.05),0_8px_24px_-12px_rgb(20_20_20/.12)]`. Prefix `text-muted-foreground`, borderless input, `Button size="lg"` (48px inside). Max width 560.
 
@@ -113,7 +113,7 @@ Track 36×20 `rounded-full`, off `bg-input`, on `bg-primary`. Knob 16px white, `
 
 ## Display
 
-### Badge / chip 🔨
+### Badge / chip ✅ `ui/badge.tsx`
 
 `inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 text-[11px] uppercase tracking-[0.05em]`, optional 12px icon or 6px status dot.
 
