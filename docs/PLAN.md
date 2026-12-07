@@ -1,0 +1,444 @@
+# Linkify — Implementation Plan
+
+Source: `PRD.md`. Vocabulary: `CONTEXT.md`. Decisions: `docs/adr/`.
+
+- **M0 Foundation** is exempt from the time box (~20h total, split into steps).
+- **Every task from M1 onward is ≤ ~50 min**, including its tests. If a task runs over, split it — don't stretch it.
+- Total: ~90 tasks ≈ 95h planned, 120–140h realistic.
+
+## Definition of done (every task)
+
+1. Acceptance criteria below pass, checked manually in the browser.
+2. **Logic checks (Vitest)** for any non-trivial logic named in the task (marked 🧪).
+3. **RLS assertions** added to `tests/rls/` for any task that adds a table or policy (marked 🔒): owner can, other Account can't, Collaborator can (if applicable), Visitor path is service-role only.
+4. `pnpm lint && pnpm typecheck && pnpm test` green.
+5. One Playwright smoke task closes each milestone — feature tasks don't write E2E.
+
+## Assumptions (veto any before starting)
+
+| # | Assumption | Why |
+|---|---|---|
+| A1 | `layout` **list / highlight** applies to a single link; **grid / carousel** apply to a Folder's children. | A single link can't be a grid; PRD stores `layout` per block. |
+| A2 | Folders nest **one level** (no Folder in a Folder). | Keeps tree UI and renderer simple; PRD gives no deeper use case. |
+| A3 | Email-gated URLs are **never in the HTML**; `/api/gate` returns the URL after a Lead is captured. | Otherwise the gate is bypassable via view-source. |
+| A4 | Rate limiting is done in Postgres (count recent rows per visitor hash), not Redis. | No extra service; upgrade to a KV store if abuse appears. |
+| A5 | Public REST API requests mint a short-lived **Supabase-signed JWT** (`sub` = Account's `clerk_id`) so RLS still applies (keeps ADR-0001). | API keys can't carry a Clerk session. |
+| A6 | Themes are **code constants** (`src/themes/`); only Pro "shared themes" get a DB table (M4). | `profiles.theme_id text` already implies code-defined themes. |
+
+## Schema deltas vs PRD §5
+
+- **Add** `profile_members (profile_id, clerk_id, role check in ('owner','editor'), primary key (profile_id, clerk_id))` — ADR-0002.
+- **Drop** `profiles.magic_login_token` — ADR-0002.
+- **Add** `profiles.timezone text not null default 'UTC'` (IANA name).
+- **Add** `profiles.contact jsonb default '{}'` (vCard fields) — M2.
+- **Add** indexes: every FK; `analytics_events (profile_id, created_at)`; `blocks (profile_id, tab_id, parent_folder_id, position)`.
+- **Later tables:** `custom_themes` (M4), `verification_requests` (M3), `instagram_connections` (M5).
+
+## Directory conventions
+
+```
+src/app/(auth)/sign-in, sign-up
+src/app/admin/...                 # Clerk-protected
+src/app/[username]/page.tsx       # public Profile
+src/app/api/{e,leads,gate,download,webhooks}/...
+src/app/q/[code]/route.ts         # QR redirect
+src/middleware.ts                 # Clerk + Skip-to-Link + custom domains
+src/lib/supabase/{server,browser,service}.ts
+src/blocks/registry.ts, src/blocks/<type>/{schema,Editor,Renderer,index}.ts(x)
+src/themes/
+supabase/migrations/*.sql
+tests/rls/  tests/unit/  tests/e2e/
+```
+
+---
+
+## M0 — Foundation (not time-boxed, ~20h)
+
+### F1 · Scaffold (~1.5h)
+Next.js (App Router, TS strict, `src/`), Tailwind, shadcn/ui init, Framer Motion, ESLint + Prettier, Vitest, Playwright, `git init`, `.env.example`.
+**Done when:** `pnpm dev` serves a page; `pnpm lint typecheck test` run green on an empty suite.
+
+### F2 · Local Supabase + schema (~2h)
+`supabase init/start`; migration `0001_init.sql` = PRD tables + schema deltas above; `pnpm db:types` generates `src/lib/supabase/types.ts`.
+**Done when:** `supabase db reset` applies cleanly; types compile.
+
+### F3 · Clerk auth (~1.5h)
+Install Clerk, sign-in/up pages, middleware protecting `/admin/*`. Configure Supabase third-party auth for Clerk (local `config.toml` + cloud dashboard).
+**Done when:** unauthenticated `/admin` → sign-in; signed-in user lands on `/admin`.
+
+### F4 · Account provisioning webhook (~1.5h) 🧪
+`/api/webhooks/clerk` verifies the svix signature; `user.created` → upsert `accounts`; `user.deleted` → delete. Idempotent.
+**Done when:** signing up creates exactly one `accounts` row, even if the webhook is replayed.
+
+### F5 · Supabase clients (~1h)
+`server.ts` (Clerk token via `accessToken` option), `browser.ts`, `service.ts` (service role, `import 'server-only'`).
+**Done when:** a server component reads the current Account through RLS.
+
+### F6 · RLS policies (~2.5h) 🔒
+`is_profile_member(profile_id, min_role)` SQL helper (security definer, stable). Policies on every table per ADR-0001/0002: members read/write Profile-scoped rows; owners only for delete-Profile and membership changes; `accounts`/`api_keys` own-row; `analytics_events`/`audience_leads` select-only for members; **no `anon` policies**.
+**Done when:** F7 suite passes.
+
+### F7 · RLS test harness (~3h) 🔒
+Vitest + direct `pg` connection to local Supabase; helper `asUser(sub, fn)` runs `set local role authenticated; set local request.jwt.claims = …` in a transaction. Seed: Account A, Account B, Collaborator C on A's Profile.
+**Done when:** isolation assertions for every F2 table pass; CI can run it.
+
+### F8 · Block registry (~2h) 🧪
+`defineBlock({ type, configSchema, Editor, Renderer })`, `registry.ts`, `<BlockRenderer>` dispatcher, `parseBlock()` validating `config` with Zod. Stub `link` type to prove the pipeline.
+**Done when:** unknown type / invalid config is rejected by `parseBlock` (unit test); stub renders.
+
+### F9 · Admin shell + onboarding (~3h)
+Sidebar (Workspace / Grow / Extras / Account groups — only link built routes), 3-column editor layout (left panel / device-frame preview / right inspector), current-Profile context (cookie). First-run onboarding: pick username (reserved-word list), timezone auto-detected; inserts `profiles` + owner `profile_members` row in one RPC.
+**Done when:** a new user is forced through onboarding once, then sees the empty 3-column editor.
+
+### F10 · Public page skeleton (~1.5h)
+`/[username]` fetches Profile + active Blocks via service role, cached with `tag: profile:<id>` and `revalidate: 60`; `notFound()` for unknown/reserved names; renders via `<BlockRenderer>`.
+**Done when:** `/yourname` renders the stub block; `/admin` is not captured by the route.
+
+### F11 · Deploy + CI (~2h)
+Vercel project, Supabase cloud project, Clerk prod instance, env vars, migrations applied. GitHub Action: lint, typecheck, unit + RLS tests (`supabase start` in CI).
+**Done when:** production URL serves sign-up → onboarding → public page; CI green on push.
+
+---
+
+## M1 — MVP (28 tasks)
+
+### M1-01 · Profile settings form
+**Depends:** F9 · **Files:** `admin/settings/profile`, `actions/profile.ts`
+**Done when:** display name, bio, username (unique + reserved check), timezone save and show in preview.
+**Out:** avatar (M1-02).
+
+### M1-02 · Cloudinary avatar upload
+**Depends:** M1-01 · **Files:** `api/cloudinary/sign`, `lib/cloudinary.ts`
+**Done when:** signed upload works; `avatar_url` stores public ID; rendered with `f_auto,q_auto` at the inspector-chosen size.
+**Out:** block thumbnails (M1-09).
+
+### M1-03 · Profile header renderer
+**Depends:** M1-02 · **Files:** `components/public/ProfileHeader.tsx`
+**Done when:** avatar, name, bio, verified badge render identically in preview and on `/[username]`; "collapse long bio" truncates with expand.
+
+### M1-04 · Block CRUD server actions 🧪
+**Depends:** F8 · **Files:** `actions/blocks.ts`
+**Done when:** create / update / delete / toggle `is_active` validate config through the registry and call `revalidateTag(profile:<id>)`; invalid config returns field errors.
+
+### M1-05 · Editor state + live preview wiring
+**Depends:** M1-04 · **Files:** `admin/blocks/EditorProvider.tsx`
+**Done when:** edits update the center preview instantly (client state) and autosave debounced (~800ms) with a saved/saving indicator.
+
+### M1-06 · Left panel block list + add menu
+**Depends:** M1-05
+**Done when:** list shows blocks; "Add block" menu is generated from the registry; selecting a block opens its `Editor`; active toggle works.
+
+### M1-07 · Drag-to-reorder
+**Depends:** M1-06 · **Files:** dnd-kit integration
+**Done when:** dragging reorders preview immediately and persists `position`; reload keeps order.
+
+### M1-08 · Link block (URL + emoji/icon thumbnail) 🧪
+**Depends:** M1-06 · **Files:** `blocks/link/*`
+**Done when:** accepts `https://` and `mailto:` only (schema test); title; thumbnail none / emoji / built-in icon (lucide subset); opens in new tab with `rel="noopener"`.
+
+### M1-09 · Link block image thumbnail
+**Depends:** M1-08, M1-02
+**Done when:** image thumbnail uploads via the Cloudinary helper and renders optimized.
+
+### M1-10 · Highlight layout for links
+**Depends:** M1-08
+**Done when:** a link can be `list` (default) or `highlight` (large featured card); both render in preview/public. (A1)
+
+### M1-11 · Per-block style overrides
+**Depends:** M1-08
+**Done when:** block background, text color, font, border width/radius override theme via CSS variables; "reset to theme" clears them.
+
+### M1-12 · 7 block animations
+**Depends:** M1-08
+**Done when:** pulse, shake, bounce, wobble, glow, jiggle, swing selectable per block; disabled under `prefers-reduced-motion`.
+
+### M1-13 · Theme token model 🧪
+**Depends:** F10 · **Files:** `src/themes/types.ts`, `applyTheme.ts`
+**Done when:** `Theme` type (bg, text, fonts, button fill/outline/shadow/radius); `resolveTheme(themeId, theme_settings)` merges overrides (unit test); applied as CSS vars on the page root; fonts via `next/font` from a fixed set.
+
+### M1-14 · Themes batch 1 — Light (8) + Soft (5)
+**Depends:** M1-13
+**Done when:** 13 themes defined with category + thumbnail swatch.
+
+### M1-15 · Themes batch 2 — Bold (9) + 6 more
+**Depends:** M1-13
+**Done when:** 15 themes defined.
+
+### M1-16 · Themes batch 3 — Playful (gradients/patterns, ~15)
+**Depends:** M1-13
+**Done when:** gingham, checkerboard, etc. as pure CSS backgrounds; 15 themes.
+
+### M1-17 · Themes batch 4 (~17, to reach 60)
+**Depends:** M1-13
+**Done when:** catalogue totals 60. (Names for unnamed themes — see Needs spec.)
+
+### M1-18 · Theme picker (`admin/design`)
+**Depends:** M1-14
+**Done when:** category-filtered grid; clicking applies to preview, saves `theme_id`.
+
+### M1-19 · Inspector: header layout, background, text color
+**Depends:** M1-18
+**Done when:** header layout (classic / centered / hero), background (solid / gradient / image), text color save to `theme_settings` and preview live.
+
+### M1-20 · Inspector: avatar size/border/shadow, collapse bio, social icon size
+**Depends:** M1-19
+**Done when:** sliders and toggle update preview live and persist.
+
+### M1-21 · Inspector: font & button customization
+**Depends:** M1-19
+**Done when:** heading/body font, button style (fill/outline/shadow), radius, colors override the theme.
+
+### M1-22 · Social row block
+**Depends:** M1-06 · **Files:** `blocks/social_row/*`
+**Done when:** pick platforms (simple-icons), enter handles/URLs, reorder; icon size from inspector.
+
+### M1-23 · Schedule visibility logic 🧪
+**Depends:** — · **Files:** `lib/schedule.ts`
+**Done when:** `isVisible(schedule, now, tz)` covers start-only, end-only, window, recurring weekdays, DST boundary — all unit-tested.
+
+### M1-24 · Block Schedule UI + server filtering
+**Depends:** M1-23, M1-06
+**Done when:** schedule editor in block settings; public page filters server-side (hidden URLs absent from HTML); preview shows hidden blocks with a "Scheduled" badge.
+
+### M1-25 · Skip-to-Link 🧪
+**Depends:** M1-23 · **Files:** `middleware.ts`, `lib/redirect.ts`
+**Done when:** settings UI for URL + window; middleware returns 307 while active (cached lookup); `isRedirectActive` unit-tested; `/admin` never redirected.
+
+### M1-26 · Public page metadata & polish
+**Depends:** M1-03
+**Done when:** `<title>`, description, default OG image (avatar); good mobile layout; branded 404.
+
+### M1-27 · Admin Home
+**Depends:** F9
+**Done when:** shows public URL with copy button, open-in-new-tab, and links to Design / Blocks.
+
+### M1-28 · E2E smoke — MVP
+**Done when:** Playwright: sign up → onboarding → apply theme → add link → visit `/username` → link visible and opens.
+
+---
+
+## M2 — Special Blocks (21 tasks)
+
+### M2-01 · Tabs CRUD + editor tab switcher 🔒
+**Done when:** create / rename / reorder / delete tabs; blocks assigned to a tab; editor filters list by tab.
+
+### M2-02 · Public tab navigation
+**Depends:** M2-01
+**Done when:** tab bar on public page switches content client-side; works with zero tabs (no bar). Direct tab URLs are M4.
+
+### M2-03 · Folder block + tree editing
+**Done when:** Folder type; drag blocks into/out of a Folder (`parent_folder_id`); one level only (A2).
+
+### M2-04 · Folder renderer (collapsible / group)
+**Depends:** M2-03
+**Done when:** collapsible Folders expand with Framer animation; non-collapsible render as a visual group.
+
+### M2-05 · Grid & carousel layouts for Folders
+**Depends:** M2-04
+**Done when:** Folder `layout` grid (2-col) and carousel (swipe/scroll-snap) render children. (A1)
+
+### M2-06 · Visitor search bar
+**Done when:** design toggle; client-side filter over block titles incl. Folder children; empty-state message.
+
+### M2-07 · Embed block 🧪
+**Done when:** `toEmbedUrl()` handles YouTube, Vimeo, Spotify, SoundCloud URL variants (unit-tested); lazy iframe; unsupported URL shows editor error.
+
+### M2-08 · Rich text editor
+**Done when:** Tiptap with headings, bold, italic, link; stores JSON in `config`.
+
+### M2-09 · Rich text renderer 🧪
+**Depends:** M2-08
+**Done when:** JSON rendered to React nodes without `dangerouslySetInnerHTML`; links get `rel="noopener nofollow"`; `javascript:` URLs dropped (test).
+
+### M2-10 · Lead ingest endpoint 🧪
+**Files:** `api/leads/route.ts`
+**Done when:** service-role insert into `audience_leads`; Zod validation; honeypot field; Postgres-based rate limit (A4); rejects block IDs not on that Profile.
+
+### M2-11 · Mailing list block
+**Depends:** M2-10
+**Done when:** editor (headline, button text, success message); renderer submits to `/api/leads`; success state shown.
+
+### M2-12 · Audience page
+**Depends:** M2-10
+**Done when:** `admin/audience` lists Leads (RLS), filter by block, CSV export.
+
+### M2-13 · Form block — field builder
+**Done when:** add/reorder/remove fields: text, email, phone, dropdown (options), checkbox; required flag.
+
+### M2-14 · Form block — renderer + validation 🧪
+**Depends:** M2-13, M2-10
+**Done when:** `buildFormSchema(fields)` (shared client/server, unit-tested) validates; submission lands in `form_data`.
+
+### M2-15 · Email gate add-on
+**Depends:** M2-10, M2-04
+**Done when:** gate flag on links/Folders; Visitor enters email → Lead captured → `/api/gate` returns URL / children (A3); unlock remembered in `localStorage`.
+
+### M2-16 · File storage + upload 🔒
+**Done when:** private Supabase Storage bucket with Profile-scoped path policy; editor uploads via signed upload URL; type/size limits (PDF, images, docs ≤ 25MB).
+
+### M2-17 · File download block
+**Depends:** M2-16
+**Done when:** renderer button hits `/api/download/[blockId]` → short-lived signed URL redirect; inactive/scheduled-out blocks return 404.
+
+### M2-18 · Share drawer
+**Done when:** visitor share button opens drawer with page QR (`qrcode` lib), copy link, native share where supported.
+
+### M2-19 · vCard download 🧪
+**Depends:** M2-18
+**Done when:** contact fields in settings (`profiles.contact`); `/[username]/vcard` returns a valid `.vcf` (escaping unit-tested); button in share drawer.
+
+### M2-20 · ⌘K quick search (admin)
+**Done when:** shadcn `Command` palette jumps to nav routes and to a block by title.
+
+### M2-21 · E2E smoke — Special blocks
+**Done when:** add Folder with 2 links + mailing list → submit email on public page → Lead appears in Audience.
+
+---
+
+## M3 — Analytics, Pixels, QR & SEO (17 tasks)
+
+### M3-01 · Event ingest endpoint 🧪
+**Files:** `api/e/route.ts`, `lib/visitorHash.ts`
+**Done when:** accepts `page_view | block_click | social_click`; `visitorHash = sha256(ip+ua+profileId+date+secret)` (unit-tested, rotates daily); country from `x-vercel-ip-country`; referrer normalized to host; rate-limited.
+
+### M3-02 · Client beacons
+**Depends:** M3-01
+**Done when:** page view on load and clicks via `navigator.sendBeacon` — navigation never delayed; preview iframe/editor never sends events.
+
+### M3-03 · Analytics SQL functions 🔒🧪
+**Done when:** `analytics_timeseries(profile, from, to, unique bool)` and `analytics_breakdown(...)` as `security invoker` (RLS applies); tested against seeded events.
+
+### M3-04 · Analytics page — filters + KPI tiles
+**Depends:** M3-03
+**Done when:** presets (Last Week, Last Month, This Year, All Time) + custom range + Unique/Total toggle drive KPI tiles for views, block clicks, social clicks.
+
+### M3-05 · Time-series chart
+**Depends:** M3-04
+**Done when:** daily chart for the 3 metrics; empty state.
+
+### M3-06 · Per-block performance table
+**Done when:** clicks and CTR per block, sortable.
+
+### M3-07 · Country map + table
+**Done when:** world choropleth (react-simple-maps) + top-countries table.
+
+### M3-08 · Referrer breakdown
+**Done when:** grouped sources (Instagram, TikTok, X, Direct, Other) with counts.
+
+### M3-09 · Meta Pixel + GA4 injection 🧪
+**Done when:** settings inputs validate ID formats (tested); scripts injected via `next/script` on public page only, never in admin.
+
+### M3-10 · Pinterest verification + custom footer logo
+**Done when:** Pinterest code adds a `<meta name="p:domain_verify">`; footer logo uploads and replaces the Linkify footer.
+
+### M3-11 · Verification badge request 🔒
+**Done when:** `verification_requests` table; "Request badge" submits once per Profile and shows status (approval is manual — see Needs spec).
+
+### M3-12 · QR codes CRUD
+**Done when:** `admin/qr` list/create/edit; destination = Profile, a Link block, or custom URL; unique `short_code`; editing destination keeps the code.
+
+### M3-13 · QR redirect + scan logging 🧪
+**Files:** `app/q/[code]/route.ts`
+**Done when:** 302 to destination; logs `qr_scan` with device type (`parseDevice(ua)` tested) and country.
+
+### M3-14 · QR styling + download
+**Done when:** foreground/background, dot & corner styles (`qr-code-styling`); live preview; PNG/SVG download.
+
+### M3-15 · QR center logo
+**Depends:** M3-14
+**Done when:** logo upload (Cloudinary); error correction forced to H; still scans (manual phone check).
+
+### M3-16 · QR scan stats
+**Depends:** M3-13
+**Done when:** per-QR total scans, timeline, device and country breakdown.
+
+### M3-17 · E2E smoke — Analytics & QR
+**Done when:** visit page + click link + hit `/q/<code>` → counts appear on Analytics and QR stats.
+
+---
+
+## M4 — Pro Tier (12 tasks)
+
+### M4-01 · Entitlements + gating 🧪🔒
+**Done when:** `getEntitlements(plan_tier)` (tested); `requirePro()` in Pro server actions; upsell badge in UI; DB trigger caps non-Pro Accounts at 1 owned Profile. (`plan_tier` set manually until Billing exists.)
+
+### M4-02 · Profile switcher + create Profile
+**Done when:** sidebar switcher lists all Profiles the user is a Member of; Pro can create more.
+
+### M4-03 · Duplicate Profile 🧪
+**Done when:** SQL function copies Profile, tabs, blocks in one transaction, remapping `tab_id` and `parent_folder_id`; new username required; tested.
+
+### M4-04 · Invite Collaborator
+**Done when:** owner enters email → server finds/creates Clerk user → inserts `profile_members` editor row; owner can remove them.
+
+### M4-05 · Magic login link
+**Depends:** M4-04
+**Done when:** owner generates a Clerk sign-in token link for a Collaborator; link signs them in and lands on that Profile; Collaborator can't see owner's other Profiles or Billing.
+
+### M4-06 · Shared themes 🔒
+**Done when:** `custom_themes` (Account-owned); "Save current design as theme"; apply to any of the Account's Profiles.
+
+### M4-07 · Direct tab URLs
+**Done when:** `/[username]/[tabSlug]` opens that tab for Pro Profiles (non-Pro → redirect to root); "Copy tab link" in editor.
+
+### M4-08 · OG metadata overrides
+**Done when:** custom OG title, description, image (Cloudinary) used by `generateMetadata`; validated in a social card debugger.
+
+### M4-09 · Custom domain — connect
+**Done when:** add domain UI calls Vercel Domains API; stores `custom_domain`; shows required DNS records and live verification status.
+
+### M4-10 · Custom domain — routing
+**Depends:** M4-09
+**Done when:** middleware maps host → username (cached) and rewrites to the Profile; Skip-to-Link and analytics work on custom domains.
+
+### M4-11 · Custom domain — removal & apex/www
+**Depends:** M4-10
+**Done when:** remove domain detaches from Vercel; apex ↔ www redirect handled.
+
+### M4-12 · E2E smoke — Pro
+**Done when:** Pro account duplicates a Profile, switches to it, invites a Collaborator who edits a block via magic link.
+
+---
+
+## M5 — Public API & Instagram (9 tasks)
+
+### M5-01 · API key management 🧪🔒
+**Done when:** generate key (shown once), store `sha256` in `key_hash`, label, revoke; hashing tested.
+
+### M5-02 · API auth layer
+**Depends:** M5-01
+**Done when:** `Authorization: Bearer` → key lookup → mint short-lived Supabase JWT for the Account (A5) → RLS client; updates `last_used_at`; rate-limited; 401 on bad key.
+
+### M5-03 · REST — profiles & blocks read
+**Done when:** `GET /api/v1/profiles`, `GET /api/v1/profiles/:id/blocks`.
+
+### M5-04 · REST — blocks write + OpenAPI doc
+**Done when:** `POST / PATCH / DELETE /api/v1/blocks` validated by the registry; static OpenAPI JSON served.
+
+### M5-05 · Instagram connect (OAuth) 🔒
+**Done when:** Meta app configured; connect flow stores encrypted long-lived token in `instagram_connections`.
+
+### M5-06 · Instagram webhook
+**Done when:** verify-token handshake + payload signature check; new-media events enqueued/handled.
+
+### M5-07 · Caption link extraction → blocks 🧪
+**Done when:** `extractLinks(caption)` tested; creates link blocks in a chosen Tab/Folder; dedupe by media ID.
+
+### M5-08 · Token refresh schedule
+**Done when:** Vercel Schedule refreshes tokens nearing expiry; failures surface in settings.
+
+### M5-09 · API contract test
+**Done when:** test hits v1 endpoints with a real key; cross-Account access returns 404.
+
+---
+
+## Needs spec (not planned — requirements missing)
+
+- **Billing / Stripe** — checkout, plan changes, webhooks → `plan_tier`; trial rules.
+- **Mockups, Print** — sidebar names only.
+- **Referrals / affiliate dashboard** — `affiliate_code` column exists, no flows or payout rules.
+- **Short Links** — no table or behaviour defined (overlap with QR `short_code`?).
+- **AI Chat (beta)** — no data, model, or UX spec; plus how "beta access" is granted.
+- **Theme names** — PRD names ~22 of 60 themes.
+- **Verification approval** — who reviews badge requests, and where (internal admin?).
+- **Analytics retention** — how long raw `analytics_events` are kept / when to roll up.
