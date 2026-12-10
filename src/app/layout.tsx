@@ -2,6 +2,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
+import { sharedOpenGraph } from "@/app/shared-metadata";
 
 // docs/design: Inter for headings, Geist Mono for everything else.
 const inter = Inter({
@@ -19,7 +20,9 @@ export const metadata: Metadata = {
     default: "Linkify",
     template: "%s · Linkify",
   },
-  description: "One link for everything you share.",
+  description: "Links, folders, tabs... without another tool.",
+  openGraph: sharedOpenGraph,
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

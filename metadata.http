@@ -36,5 +36,3 @@ x-vercel-protection-bypass: {{bypassSecret}}
   t("og:image is absolute", /^https?:\/\//.test(meta("property", "og:image") || ""), true);
 %}
 
-### Sign-in
-GET {{baseUrl}}/sign-in
