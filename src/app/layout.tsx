@@ -15,7 +15,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Linkify",
+  title: {
+    default: "Linkify",
+    template: "%s · Linkify",
+  },
   description: "One link for everything you share.",
 };
 
