@@ -1,0 +1,5 @@
+metadata.http results: 11 assertion on the served HTML
+
+main, before the fix(local): 1 of 11 pased
+feature branch, local (pnpm build && pnpm start): 11 0f 11 passed
+feature branch, Vercel preview: 11 of 11 passed, og:url = https://linkify-ashy.vercel.app
