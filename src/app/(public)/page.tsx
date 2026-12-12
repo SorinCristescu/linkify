@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
       ...sharedOpenGraph,
       title: "Linkify — One link for everything you make",
+    url: "/",
   }
 };
 export default function Home() {
