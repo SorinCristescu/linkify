@@ -1,0 +1,37 @@
+### Home page
+GET {{baseUrl}}/
+x-vercel-protection-bypass: {{bypassSecret}}
+
+> {%
+    const html = response.body;
+    const meta = (attr, name) => (html.match(new RegExp(`<meta ${attr}="${name}" content="([^"]*)"`)) || [])[1];
+    const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
+    const t = (name, actual, expected) => client.test(name, () => client.assert(actual === expected, actual));
+    const HOME = "Linkify — One link for everything you make";
+    const LEDE = "Links, folders, tabs, forms, embeds and files on one page at linkify.com/you. Edit it live, see who visits, and collect emails without another tool.";
+
+    t("title", title, HOME);
+    t("description", meta("name", "description"), LEDE);
+    t("og:title", meta("property", "og:title"), HOME);
+    t("og:site_name", meta("property", "og:site_name"), "Linkify");
+    t("og:image is absolute", /^https?:\/\//.test(meta("property", "og:image") || ""), true);
+    t("og:url is the site URL", meta("property", "og:url"), request.environment.get("siteUrl"));
+    t("twitter:card", meta("name", "twitter:card"), "summary_large_image");
+%}
+
+### Pricing page
+GET {{baseUrl}}/pricing
+x-vercel-protection-bypass: {{bypassSecret}}
+
+> {%
+    const html = response.body;
+    const meta = (attr, name) => (html.match(new RegExp(`<meta ${attr}="${name}" content="([^"]*)"`)) || [])[1];
+    const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
+    const t = (name, actual, expected) => client.test(name, () => client.assert(actual === expected, actual));
+    const LEDE = "Links, folders, tabs, forms, embeds and files on one page at linkify.com/you. Edit it live, see who visits, and collect emails without another tool.";
+
+    t("title", title, "Pricing · Linkify");
+    t("description", meta("name", "description"), LEDE);
+    t("og:site_name", meta("property", "og:site_name"), "Linkify");
+    t("og:image is absolute", /^https?:\/\//.test(meta("property", "og:image") || ""), true);
+%}

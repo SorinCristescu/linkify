@@ -1,4 +1,4 @@
-export const metadata = { title: "Customers · Linkify" };
+export const metadata = { title: "Customers" };
 
 // Placeholder until the marketing content exists.
 export default function CustomersPage() {
