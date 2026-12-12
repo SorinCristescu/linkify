@@ -1,3 +1,4 @@
+
 export const metadata = { title: "Pricing" };
 
 // Placeholder until the marketing content exists.
